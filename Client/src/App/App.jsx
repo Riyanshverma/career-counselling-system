@@ -1,17 +1,28 @@
-import { useState } from 'react'
-import { Button } from '@/Components/ui/button'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { Toaster } from '@/Components/ui/sonner'
+import { LandingPage } from '@/Features/Home'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <h1 className="text-3xl font-bold underline">
-        <Button onClick={() => {
-          setCount((prev) => prev + 1)
-        }}>{count}</Button>
-      </h1>
-    </>
+    <Router>
+      <div className="min-h-screen bg-background text-foreground">
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+
+          {/* <Route path='/user/*' element={
+            <Routes>
+              <Route path='log-in' element={""} />
+            </Routes>
+          } /> */}
+
+        </Routes>
+        <Toaster
+          position="bottom-right"
+          theme="light"
+          richColors={true}
+        />
+      </div>
+    </Router>
   )
 }
 
