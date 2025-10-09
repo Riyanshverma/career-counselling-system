@@ -1,9 +1,12 @@
 import React from 'react'
+import { HeroSection } from '@/Features/Home'
 
 const LandingPage = () => {
   return (
-    <div className=''>
-      <h1 className=''>Hello</h1>
+    <div className='bg-white'>
+      <main>
+        <HeroSection />
+      </main>
     </div>
   )
 }
