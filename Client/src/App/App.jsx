@@ -5,7 +5,6 @@ import { LandingPage } from '@/Features/Home'
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-background text-foreground">
         <Routes>
           <Route path="/" element={<LandingPage />} />
 
@@ -21,7 +20,6 @@ function App() {
           theme="light"
           richColors={true}
         />
-      </div>
     </Router>
   )
 }
