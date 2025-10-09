@@ -21,10 +21,10 @@ const HeroSection = () => {
           zIndex: 1,
         }} />
       <div className="relative flex flex-col items-center justify-center text-center max-w-7xl mx-auto z-10">
-        <h1 className="bebas-neue text-9xl tracking-wide bg-gradient-to-r from-blue-500 via-pink-500 to-yellow-400 bg-clip-text text-black">
+        <h1 className="bebas-neue text-9xl tracking-wide text-black">
           Trajectory
         </h1>
-        <p className="arimo text-6xl bg-gradient-to-r from-blue-500 via-pink-500 to-yellow-400 bg-clip-text text-black">
+        <p className="arimo text-6xl text-black">
           Turn potential into a step-by-step career plan
         </p>
         <Button className="mt-4 px-8 py-6 text-xl text-white rounded-lg shadow-lg transition-all duration-300 hover:scale-105">
