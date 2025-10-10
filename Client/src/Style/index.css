@@ -17,6 +17,13 @@
 
 .arimo-600 { font-weight: 600; }
 
+.lora {
+  font-family: "Lora", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
