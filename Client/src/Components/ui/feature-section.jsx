@@ -27,13 +27,13 @@ const FeatureSteps = ({
     <div className={cn("p-8 md:p-10", className)}>
       <div className="max-w-7xl mx-auto w-full">
         <div className="flex flex-col md:grid md:grid-cols-2 gap-6 md:gap-10">
-          <div className="order-2 md:order-1 space-y-16">
+          <div className="order-2 md:order-1 space-y-10">
             {features.map((feature, index) => (
               <motion.div
                 key={index}
-                className="flex items-center gap-6 md:gap-8"
-                initial={{ opacity: 0.3 }}
-                animate={{ opacity: index === currentFeature ? 1 : 0.3 }}
+                className="flex items-center gap-6"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: index === currentFeature ? 1 : 0 }}
                 transition={{ duration: 0.5 }}
               >
                 <motion.div
@@ -44,24 +44,23 @@ const FeatureSteps = ({
                       : "bg-muted border-muted-foreground"
                   )}
                 >
-                  {index <= currentFeature ? (
-                    <span className="text-lg font-bold">✓</span>
-                  ) : (
-                    <span className="text-lg font-semibold">{index + 1}</span>
-                  )}
+                  <span className="text-lg font-bold">✓</span>
                 </motion.div>
                 <div className="flex-1">
-                  <h3 className="text-xl md:text-2xl font-normal">
-                    {feature.title || feature.step}
-                  </h3>
-                  <p className="text-sm md:text-lg text-muted-foreground">
-                    {feature.content}
-                  </p>
+                  {/* Add bg-white and text-black here */}
+                  <div className="bg-white text-black rounded-xl shadow-lg px-6 py-4">
+                    <h3 className="lora text-2xl font-normal">
+                      {feature.title}
+                    </h3>
+                    <p className="lora text-lg">
+                      {feature.content}
+                    </p>
+                  </div>
                 </div>
               </motion.div>
             ))}
           </div>
-          <div
+          {/* <div
             className={cn(
               "order-1 md:order-2 relative h-[200px] md:h-[300px] lg:h-[400px] overflow-hidden rounded-lg",
               imageHeight
@@ -86,12 +85,11 @@ const FeatureSteps = ({
                         width={1000}
                         height={500}
                       />
-                      <div className="absolute bottom-0 left-0 right-0 h-2/3 bg-gradient-to-t from-background via-background/50 to-transparent" />
                     </motion.div>
                   )
               )}
             </AnimatePresence>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

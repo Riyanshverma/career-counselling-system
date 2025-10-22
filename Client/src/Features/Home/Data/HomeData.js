@@ -25,4 +25,25 @@ const problemCards = [
   },
 ];
 
-export { problemCards }
+const solutionSteps = [
+	{
+		step: "01",
+		title: "Instant Clarity with Assessment",
+		content: "Take a quick psychometric test and get career matches that fit your interests.",
+		image: "",
+	},
+	{
+		step: "02",
+		title: "Compare and Personalize Your Path",
+		content: "See multiple career options, compare roadmaps, and customize yours to fit.",
+		image: "",
+	},
+	{
+		step: "03",
+		title: "Refine with AI Guidance",
+		content: "Chat with our career assistant to ask questions and get a clear, actionable roadmap.",
+		image: "",
+	},
+];
+
+export { problemCards, solutionSteps }
