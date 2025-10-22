@@ -3,7 +3,7 @@ import { bgImg1 } from '@/Assets';
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[88vh] flex flex-col items-center justify-center overflow-hidden">
+    <section className="relative min-h-[88vh] flex flex-col items-center justify-center overflow-hidden mb-4">
       <div
         className="absolute inset-0 w-full h-full"
         style={{
@@ -21,7 +21,7 @@ const HeroSection = () => {
           zIndex: 1,
         }} />
       <div className="relative flex flex-col items-center justify-center text-center max-w-7xl mx-auto z-10">
-        <h1 className="bebas-neue text-9xl tracking-wide text-black">
+        <h1 className="bebas-neue text-9xl tracking-wider text-black">
           Trajectory
         </h1>
         <p className="arimo text-6xl text-black">
