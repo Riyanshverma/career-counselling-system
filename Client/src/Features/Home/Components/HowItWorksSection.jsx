@@ -8,17 +8,16 @@ import {
 } from "@/components/ui/stepper";
 
 const HowItWorksSection = () => {
-  const steps = [1, 2, 3, 4];
+  const steps = [1, 2, 3, 4, 5];
 
   return (
     <section className="relative w-full py-10 flex flex-col items-center justify-center overflow-hidden mb-4">
       <div className="relative mx-auto w-full px-8 text-center z-10">
         <h2 className="bebas-neue text-7xl tracking-wider">
-          How{" "}
+          How Trajectory
           <span className="inline-block align-middle bg-black text-white p-2">
-            TRAJECTORY
-          </span>{" "}
-          Works
+            Works
+          </span>
         </h2>
         <div className="w-full flex justify-center">
           <div className="bg-white/80 rounded-3xl shadow-md p-6 w-full">
