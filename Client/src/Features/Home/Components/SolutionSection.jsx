@@ -19,8 +19,12 @@ const SolutionSection = () => {
 				}}
 			/>
 			<div className="relative text-center mx-auto z-10 px-8 w-full">
-				<h2 className="bebas-neue text-7xl text-black tracking-wider">
-					How Trajectory Solves the Problem
+				<h2 className="bebas-neue text-7xl tracking-wider">
+					How{" "}
+					<span className="inline-block align-middle bg-black text-white p-2">
+						TRAJECTORY
+					</span>{" "}
+					Solves the Problem
 				</h2>
 				<div className="p-8 w-full mt-6">
 					<FeatureSteps
