@@ -20,10 +20,10 @@ const SolutionSection = () => {
 			/>
 			<div className="relative text-center mx-auto z-10 px-8 w-full">
 				<h2 className="bebas-neue text-7xl tracking-wider">
-					How Trajectory {" "}
+					How Trajectory
 					<span className="inline-block align-middle bg-black text-white p-2">
 						Solves
-					</span>{" "}
+					</span>
 					the Problem
 				</h2>
 				<div className="p-8 w-full mt-6">

@@ -1,10 +1,5 @@
 import React, { useState } from "react";
-import {
-  Stepper,
-  StepperIndicator,
-  StepperItem,
-  StepperTrigger,
-} from "@/components/ui/stepper";
+import { Stepper, StepperIndicator, StepperItem, StepperTrigger } from "@/components/ui/stepper";
 import { Button } from "@/components/ui/button";
 import { howItWorksSteps } from "..";
 
