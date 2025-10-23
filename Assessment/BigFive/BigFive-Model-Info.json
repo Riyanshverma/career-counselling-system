@@ -1,0 +1,17 @@
+{
+    "best_config": {
+        "hidden": [
+            256,
+            128
+        ],
+        "lr": 0.0005,
+        "batch": 512,
+        "dropout": 0.3
+    },
+    "avg_rmse": 0.026020670932438223,
+    "avg_mae": 0.01975647954070807,
+    "avg_r2": 0.9970472936031861,
+    "avg_correlation": 0.9998307602320958,
+    "training_samples": 810784,
+    "test_samples": 202697
+}
