@@ -1,3 +1,5 @@
+import { Brain, Database, Map, Bot, TrendingUp } from "lucide-react";
+
 const problemSteps = [
   {
     title: "Blind Career Choices",
@@ -26,59 +28,84 @@ const problemSteps = [
 ];
 
 const solutionSteps = [
-	{
-		step: "01",
-		title: "Instant Clarity with Assessment",
-		content: "Take a quick psychometric test and get career matches that fit your interests.",
-		image: "",
-	},
-	{
-		step: "02",
-		title: "Compare and Personalize Your Path",
-		content: "See multiple career options, compare roadmaps, and customize yours to fit.",
-		image: "",
-	},
-	{
-		step: "03",
-		title: "Refine with AI Guidance",
-		content: "Chat with our career assistant to ask questions and get a clear, actionable roadmap.",
-		image: "",
-	},
+  {
+    step: "01",
+    title: "Instant Clarity with Assessment",
+    content: "Take a quick psychometric test and get career matches that fit your interests.",
+    image: "",
+  },
+  {
+    step: "02",
+    title: "Compare and Personalize Your Path",
+    content: "See multiple career options, compare roadmaps, and customize yours to fit.",
+    image: "",
+  },
+  {
+    step: "03",
+    title: "Refine with AI Guidance",
+    content: "Chat with our career assistant to ask questions and get a clear, actionable roadmap.",
+    image: "",
+  },
 ];
 
 const howItWorksSteps = [
-    {
-      step: 1,
-      title: "Take the Assessment",
-      description: "Answer science-backed questions about your personality, interests, and strengths in just 12-15 minutes. No preparation needed—just be yourself and let us understand what makes you unique.",
-      buttonText: "Start Assessment",
-      imageSrc: "/assessment-illustration.png", // Replace with your image path
-      imageAlt: "Career Assessment Illustration",
-    },
-    {
-      step: 2,
-      title: "Get Your Career Matches",
-      description: "Instantly receive a ranked list of career paths tailored to your unique profile. Explore detailed descriptions, growth outlook, and salary ranges for each career option that aligns with your strengths.",
-      buttonText: "View Results",
-      imageSrc: "/career-matches.png", // Replace with your image path
-      imageAlt: "Career Matches Illustration",
-    },
-    {
-      step: 3,
-      title: "Explore Career Pathways",
-      description: "View interactive roadmaps showing the skills, education, projects, and milestones you'll need for each career. Compare multiple paths side-by-side to find what fits your timeline and goals.",
-      buttonText: "Explore Pathways",
-      imageSrc: "/career-pathways.png", // Replace with your image path
-      imageAlt: "Career Pathways Illustration",
-    },
-    {
-      step: 4,
-      title: "Chat with Your AI Assistant",
-      description: "Ask questions, share concerns, or explore 'what if' scenarios. Your AI career assistant refines your roadmap in real-time based on your preferences, constraints, and feedback.",
-      buttonText: "Start Chat",
-      imageSrc: "/ai-assistant.png", // Replace with your image path
-      imageAlt: "AI Assistant Illustration",
-    },
-  ];
+  {
+    step: 1,
+    title: "Take the Assessment",
+    description: "Answer science-backed questions about your personality, interests, and strengths in just 12-15 minutes. No preparation needed—just be yourself and let us understand what makes you unique.",
+    buttonText: "Start Assessment",
+  },
+  {
+    step: 2,
+    title: "Get Your Career Matches",
+    description: "Instantly receive a ranked list of career paths tailored to your unique profile. Explore detailed descriptions, growth outlook, and salary ranges for each career option that aligns with your strengths.",
+    buttonText: "View Results",
+  },
+  {
+    step: 3,
+    title: "Explore Career Pathways",
+    description: "View interactive roadmaps showing the skills, education, projects, and milestones you'll need for each career. Compare multiple paths side-by-side to find what fits your timeline and goals.",
+    buttonText: "Explore Pathways",
+  },
+  {
+    step: 4,
+    title: "Chat with Your AI Assistant",
+    description: "Ask questions, share concerns, or explore 'what if' scenarios. Your AI career assistant refines your roadmap in real-time based on your preferences, constraints, and feedback.",
+    buttonText: "Start Chat",
+  },
+];
 
-export { problemSteps, solutionSteps, howItWorksSteps }
+const featuresSteps = [
+  {
+    id: 1,
+    title: "Comprehensive Psychometric Assessment",
+    description: "Science-backed personality, interest, and aptitude testing that maps your unique profile in minutes—no coaching needed, just honest answers.",
+    icon: Brain,
+  },
+  {
+    id: 2,
+    title: "250+ Career Paths Database",
+    description: "Access detailed profiles for hundreds of careers across 40+ industries, from emerging tech roles to creative fields and skilled trades—far beyond the limited options most students know about.",
+    icon: Database,
+  },
+  {
+    id: 3,
+    title: "Interactive Visual Roadmaps",
+    description: "See your entire career journey as a clickable mind map: skills to learn, projects to build, colleges to target, and milestones to hit—all personalized to your chosen path.",
+    icon: Map,
+  },
+  {
+    id: 4,
+    title: "AI Career Chatbot",
+    description: "Ask questions, explore 'what if' scenarios, and get instant answers 24/7. The chatbot refines your plan based on your concerns, timeline, and real-world constraints.",
+    icon: Bot,
+  },
+  {
+    id: 5,
+    title: "Skill Gap Analysis & Learning Resources",
+    description: "Identify exactly what you need to learn and get curated course recommendations, certifications, and free resources to close the gap fast.",
+    icon: TrendingUp,
+  },
+];
+
+export { problemSteps, solutionSteps, howItWorksSteps, featuresSteps }

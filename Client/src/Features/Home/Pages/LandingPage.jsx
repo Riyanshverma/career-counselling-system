@@ -1,5 +1,5 @@
 import React from 'react'
-import { HeroSection, ProblemSection, SolutionSection, HowItWorksSection } from '@/Features/Home'
+import { HeroSection, ProblemSection, SolutionSection, HowItWorksSection, FeaturesSection, Footer } from '@/Features/Home'
 
 const LandingPage = () => {
   return (
@@ -9,6 +9,8 @@ const LandingPage = () => {
         <ProblemSection />
         <SolutionSection />
         <HowItWorksSection />
+        <FeaturesSection />
+        <Footer/>
       </main>
     </div>
   )

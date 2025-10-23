@@ -1,5 +1,5 @@
 import { Button } from '@/Components/ui/button';
-import { bgImg1 } from '@/Assets';
+import { bgImg } from '@/Assets';
 
 const HeroSection = () => {
   return (
@@ -7,7 +7,7 @@ const HeroSection = () => {
       <div
         className="absolute inset-0 w-full h-full"
         style={{
-          backgroundImage: `url(${bgImg1})`,
+          backgroundImage: `url(${bgImg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
