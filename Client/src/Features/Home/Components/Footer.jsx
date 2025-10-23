@@ -16,7 +16,7 @@ const Footer = () => {
         }}
       />
       <div className="relative z-10 w-full text-center">
-        Yodo
+        Things wll be craxy from here...
       </div>
     </footer>
   );
