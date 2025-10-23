@@ -60,7 +60,7 @@ const FeatureSteps = ({
               </motion.div>
             ))}
           </div>
-          {/* <div
+          <div
             className={cn(
               "order-1 md:order-2 relative h-[200px] md:h-[300px] lg:h-[400px] overflow-hidden rounded-lg",
               imageHeight
@@ -78,18 +78,20 @@ const FeatureSteps = ({
                       exit={{ y: -100, opacity: 0, rotateX: 20 }}
                       transition={{ duration: 0.5, ease: "easeInOut" }}
                     >
-                      <img
-                        src={feature.image}
-                        alt={feature.step}
-                        className="w-full h-full object-cover transition-transform transform"
-                        width={1000}
-                        height={500}
-                      />
+                      {feature.image ? (
+                        <img
+                          src={feature.image}
+                          alt={feature.step}
+                          className="w-full h-full object-cover transition-transform transform"
+                          width={1000}
+                          height={500}
+                        />
+                      ) : null}
                     </motion.div>
                   )
               )}
             </AnimatePresence>
-          </div> */}
+          </div>
         </div>
       </div>
     </div>

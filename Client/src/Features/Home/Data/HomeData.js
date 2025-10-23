@@ -1,4 +1,4 @@
-const problemCards = [
+const problemSteps = [
   {
     title: "Blind Career Choices",
     text:
@@ -46,4 +46,39 @@ const solutionSteps = [
 	},
 ];
 
-export { problemCards, solutionSteps }
+const howItWorksSteps = [
+    {
+      step: 1,
+      title: "Take the Assessment",
+      description: "Answer science-backed questions about your personality, interests, and strengths in just 12-15 minutes. No preparation needed—just be yourself and let us understand what makes you unique.",
+      buttonText: "Start Assessment",
+      imageSrc: "/assessment-illustration.png", // Replace with your image path
+      imageAlt: "Career Assessment Illustration",
+    },
+    {
+      step: 2,
+      title: "Get Your Career Matches",
+      description: "Instantly receive a ranked list of career paths tailored to your unique profile. Explore detailed descriptions, growth outlook, and salary ranges for each career option that aligns with your strengths.",
+      buttonText: "View Results",
+      imageSrc: "/career-matches.png", // Replace with your image path
+      imageAlt: "Career Matches Illustration",
+    },
+    {
+      step: 3,
+      title: "Explore Career Pathways",
+      description: "View interactive roadmaps showing the skills, education, projects, and milestones you'll need for each career. Compare multiple paths side-by-side to find what fits your timeline and goals.",
+      buttonText: "Explore Pathways",
+      imageSrc: "/career-pathways.png", // Replace with your image path
+      imageAlt: "Career Pathways Illustration",
+    },
+    {
+      step: 4,
+      title: "Chat with Your AI Assistant",
+      description: "Ask questions, share concerns, or explore 'what if' scenarios. Your AI career assistant refines your roadmap in real-time based on your preferences, constraints, and feedback.",
+      buttonText: "Start Chat",
+      imageSrc: "/ai-assistant.png", // Replace with your image path
+      imageAlt: "AI Assistant Illustration",
+    },
+  ];
+
+export { problemSteps, solutionSteps, howItWorksSteps }
