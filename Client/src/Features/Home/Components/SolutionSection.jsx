@@ -1,5 +1,5 @@
 import React from "react";
-import { peopleImg2 } from "@/Assets";
+import { peopleImg } from "@/Assets";
 import { FeatureSteps } from "@/Components/ui/feature-section";
 import { solutionSteps } from "..";
 
@@ -10,7 +10,7 @@ const SolutionSection = () => {
 			<div
 				className="absolute inset-0 w-full h-full"
 				style={{
-					backgroundImage: `url(${peopleImg2})`,
+					backgroundImage: `url(${peopleImg})`,
 					backgroundSize: "cover",
 					backgroundPosition: "center",
 					backgroundRepeat: "no-repeat",

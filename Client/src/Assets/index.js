@@ -1,11 +1,9 @@
-import bgImg1 from './bg-img-1.jpg';
-import peopleImg1 from './people-img-1.jpg';
-import peopleImg2 from './people-img-2.jpg';
-import peopleImg3 from './people-img-3.jpg';
+import bgImg from './bg-img.jpg';
+import peopleImg from './people-img.jpg';
+import footerImg from './footer-bg.png'
 
 export {
-  bgImg1,
-  peopleImg1,
-  peopleImg2,
-  peopleImg3,
+  bgImg,
+  peopleImg,
+  footerImg,
 };

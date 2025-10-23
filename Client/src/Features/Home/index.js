@@ -5,7 +5,7 @@ import SolutionSection from "./Components/SolutionSection";
 import { problemSteps, solutionSteps, howItWorksSteps, featuresSteps } from "./Data/HomeData";
 import HowItWorksSection from "./Components/HowItWorksSection";
 import FeaturesSection from "./Components/FeaturesSection";
-
+import Footer from "./Components/Footer";
 export {
     LandingPage,
     HeroSection,
@@ -16,5 +16,6 @@ export {
     HowItWorksSection,
     howItWorksSteps,
     FeaturesSection,
-    featuresSteps
+    featuresSteps,
+    Footer
 }
