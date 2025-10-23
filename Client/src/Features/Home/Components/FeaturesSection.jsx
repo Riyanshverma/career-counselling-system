@@ -1,10 +1,9 @@
 import React, { useState } from "react";
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
-import { ArrowRight } from "lucide-react";
-import { featuresData } from "..";
+import { Carousel, CarouselContent, CarouselItem } from "@/Components/ui/carousel";
+import { featuresSteps } from "..";
 
 const FeaturesSection = () => {
-  const [carouselApi, setCarouselApi] = useState();
+  const [_, setCarouselApi] = useState();
 
   return (
     <section className="relative w-full py-10 flex flex-col items-center justify-center overflow-hidden mb-4">
@@ -31,35 +30,36 @@ const FeaturesSection = () => {
             }}
             className="relative w-full"
           >
-            <CarouselContent className="-ml-4">
-              {featuresData.map((feature) => (
-                <CarouselItem 
-                  key={feature.id} 
-                  className="pl-4 md:basis-1/2 lg:basis-1/3"
-                >
-                  <div className="group h-full flex flex-col justify-between bg-muted rounded-xl p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]">
-                    <div>
-                      <div className="flex aspect-[16/9] overflow-hidden rounded-lg mb-4 bg-gradient-to-br from-primary/20 to-primary/5">
-                        <div className="flex-1 flex items-center justify-center">
-                            {/* <div className="relative h-full w-full">
-                              <img
-                                src={feature.image}
-                                alt={feature.title}
-                                className="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105"
-                              />
-                            </div> */}
+            <CarouselContent className="gap-2">
+              {featuresSteps.map((feature) => {
+                const IconComponent = feature.icon;
+                return (
+                  <CarouselItem 
+                    key={feature.id} 
+                    className="basis-1/3"
+                  >
+                    <div className="group h-full flex flex-col justify-between bg-muted rounded-xl p-6 hover:shadow-2xl">
+                      <div>
+                        <div className="flex aspect-[16/9] overflow-hidden mb-2 relative items-center justify-center">
+                          <div aria-hidden className="relative mx-auto size-72 [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]">
+                            <div className="absolute inset-0 [--border:black] dark:[--border:white] bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:24px_24px] opacity-10"/>
+                            <div className="bg-black absolute inset-0 m-auto size-16 rounded-lg">
+                              <IconComponent className="w-16 h-16 text-white" strokeWidth={1} />
+                            </div>
+                          </div>
                         </div>
+                        
+                        <h3 className="lora text-2xl text-black mb-3">
+                          {feature.title}
+                        </h3>
+                        <p className="lora text-lg text-muted-foreground mb-4">
+                          {feature.description}
+                        </p>
                       </div>
-                      <h3 className="lora text-2xl font-semibold text-black mb-3 line-clamp-2">
-                        {feature.title}
-                      </h3>
-                      <p className="lora text-base text-muted-foreground line-clamp-3 mb-4">
-                        {feature.description}
-                      </p>
                     </div>
-                  </div>
-                </CarouselItem>
-              ))}
+                  </CarouselItem>
+                );
+              })}
             </CarouselContent>
           </Carousel>
         </div>
