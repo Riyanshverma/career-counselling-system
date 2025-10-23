@@ -78,13 +78,15 @@ const FeatureSteps = ({
                       exit={{ y: -100, opacity: 0, rotateX: 20 }}
                       transition={{ duration: 0.5, ease: "easeInOut" }}
                     >
-                      <img
-                        src={feature.image}
-                        alt={feature.step}
-                        className="w-full h-full object-cover transition-transform transform"
-                        width={1000}
-                        height={500}
-                      />
+                      {feature.image ? (
+                        <img
+                          src={feature.image}
+                          alt={feature.step}
+                          className="w-full h-full object-cover transition-transform transform"
+                          width={1000}
+                          height={500}
+                        />
+                      ) : null}
                     </motion.div>
                   )
               )}

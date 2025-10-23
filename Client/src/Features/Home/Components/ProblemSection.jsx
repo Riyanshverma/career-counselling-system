@@ -1,5 +1,5 @@
 import React from "react";
-import { problemCards } from "..";
+import { problemSteps } from "..";
 
 const ProblemSection = () => {
   return (
@@ -28,7 +28,7 @@ const ProblemSection = () => {
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-6">
-          {problemCards.map((card) => (
+          {problemSteps.map((card) => (
             <div
               key={card.title}
               className={`bg-muted rounded-md p-6 flex flex-col justify-between max-w-full min-h-[120px] ${card.span === 2 ? "lg:col-span-2" : ""}`}

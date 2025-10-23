@@ -1,14 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Stepper,
   StepperIndicator,
   StepperItem,
-  StepperSeparator,
   StepperTrigger,
 } from "@/components/ui/stepper";
+import { Button } from "@/components/ui/button";
+import { howItWorksSteps } from "..";
 
 const HowItWorksSection = () => {
-  const steps = [1, 2, 3, 4, 5];
+  const [activeStep, setActiveStep] = useState(1);
+
+  const activeContent = howItWorksSteps.find((content) => content.step === activeStep);
 
   return (
     <section className="relative w-full py-10 flex flex-col items-center justify-center overflow-hidden mb-4">
@@ -19,25 +22,42 @@ const HowItWorksSection = () => {
             Works
           </span>
         </h2>
-        <div className="w-full flex justify-center">
-          <div className="bg-white/80 rounded-3xl shadow-md p-6 w-full">
-            <Stepper defaultValue={1} className="w-full flex flex-col items-center gap-8">
-              <div className="flex w-full flex-col md:flex-row items-center md:items-stretch gap-6 md:gap-8">
-                {steps.map((step) => (
-                  <StepperItem key={step} step={step} className="flex-1">
-                    <StepperTrigger className="w-full justify-center md:justify-start gap-4 bg-muted/60 px-4 py-3 rounded-full">
+        <div className="w-full flex justify-center mt-4">
+          <div className="bg-black rounded-3xl shadow-lg p-6 w-full">
+            <Stepper
+              value={activeStep}
+              onValueChange={setActiveStep}
+              className="w-full flex flex-col items-center"
+            >
+              <div className="flex w-full flex-row items-stretch gap-8">
+                {howItWorksSteps.map((content) => (
+                  <StepperItem key={content.step} step={content.step} className="flex-1">
+                    <StepperTrigger className="w-full justify-start gap-4 bg-muted px-4 py-3 rounded-full">
                       <StepperIndicator className="size-10" />
                       <span className="lora text-lg font-medium text-black">
-                        Step {step}
+                        Step {content.step}
                       </span>
                     </StepperTrigger>
-                    {step < steps.length && (
-                      <StepperSeparator className="hidden md:block h-0.5 my-4 bg-muted flex-1" />
-                    )}
                   </StepperItem>
                 ))}
               </div>
             </Stepper>
+
+            <div className="mx-auto mt-8 rounded-3xl bg-muted p-6 max-w-screen-xl">
+              <div className="grid place-items-center gap-10 grid-cols-1 text-black">
+                <div className="flex flex-col items-center gap-5">
+                  <h1 className="lora text-5xl text-center">
+                    {activeContent.title}
+                  </h1>
+                  <p className="lora text-lg text-center">
+                    {activeContent.description}
+                  </p>
+                  <Button className="mt-2.5 w-fit mx-auto" size="lg">
+                    {activeContent.buttonText}
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

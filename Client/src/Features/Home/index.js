@@ -2,7 +2,7 @@ import LandingPage from "./Pages/LandingPage";
 import HeroSection from "./Components/HeroSection";
 import ProblemSection from "./Components/ProblemSection";
 import SolutionSection from "./Components/SolutionSection";
-import { problemCards, solutionSteps } from "./Data/HomeData";
+import { problemSteps, solutionSteps, howItWorksSteps } from "./Data/HomeData";
 import HowItWorksSection from "./Components/HowItWorksSection";
 
 export {
@@ -10,7 +10,8 @@ export {
     HeroSection,
     ProblemSection,
     SolutionSection,
-    problemCards,
+    problemSteps,
     solutionSteps,
-    HowItWorksSection
+    HowItWorksSection,
+    howItWorksSteps
 }
