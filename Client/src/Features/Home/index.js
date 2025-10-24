@@ -6,6 +6,7 @@ import { problemSteps, solutionSteps, howItWorksSteps, featuresSteps } from "./D
 import HowItWorksSection from "./Components/HowItWorksSection";
 import FeaturesSection from "./Components/FeaturesSection";
 import Footer from "./Components/Footer";
+import Header from "./Components/Header";
 export {
     LandingPage,
     HeroSection,
@@ -17,5 +18,6 @@ export {
     howItWorksSteps,
     FeaturesSection,
     featuresSteps,
-    Footer
+    Footer,
+    Header
 }

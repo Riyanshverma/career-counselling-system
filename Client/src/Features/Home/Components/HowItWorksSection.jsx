@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Stepper, StepperIndicator, StepperItem, StepperTrigger } from "@/Components/ui/stepper";
 import { Button } from "@/Components/ui/button";
 import { howItWorksSteps } from "..";
+import { Link } from "react-router-dom";
 
 const HowItWorksSection = () => {
   const [activeStep, setActiveStep] = useState(1);
@@ -9,7 +10,7 @@ const HowItWorksSection = () => {
   const activeContent = howItWorksSteps.find((content) => content.step === activeStep);
 
   return (
-    <section className="relative w-full py-10 flex flex-col items-center justify-center overflow-hidden mb-4">
+    <section id="how-it-works" className="relative w-full py-10 flex flex-col items-center justify-center overflow-hidden mb-4">
       <div className="relative mx-auto w-full px-8 text-center z-10">
         <h2 className="bebas-neue text-7xl tracking-wider">
           How Trajectory
@@ -47,9 +48,11 @@ const HowItWorksSection = () => {
                   <p className="lora text-lg text-center">
                     {activeContent.description}
                   </p>
-                  <Button className="mt-2.5 w-fit mx-auto" size="lg">
-                    {activeContent.buttonText}
-                  </Button>
+                  <Link to="/user/signup">
+                    <Button className="mt-2.5 w-fit mx-auto" size="lg">
+                      {activeContent.buttonText}
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </div>

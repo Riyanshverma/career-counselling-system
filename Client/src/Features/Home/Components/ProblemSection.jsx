@@ -3,7 +3,7 @@ import { problemSteps } from "..";
 
 const ProblemSection = () => {
   return (
-    <section className="relative w-full py-10 flex flex-col items-center justify-center mb-4">
+    <section id="problem" className="relative w-full py-10 flex flex-col items-center justify-center mb-4">
       {/* Background overlays */}
       <div
         className="absolute inset-0 w-full h-full"
