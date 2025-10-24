@@ -33,7 +33,7 @@ const Header = () => {
         {/* Navigation Menu */}
         <div className="flex-1 flex justify-center">
           <NavigationMenu className="flex">
-            <NavigationMenuList className="gap-4">
+            <NavigationMenuList className="arimo gap-4">
               {navigationItems.map((item) => (
                 <NavigationMenuItem key={item.name}>
                   <NavigationMenuLink asChild>
@@ -54,7 +54,7 @@ const Header = () => {
           </NavigationMenu>
         </div>
 
-        <div className="flex items-center space-x-2 sm:space-x-4">
+        <div className="arimo flex items-center space-x-2 sm:space-x-4">
           <Link to="/user/login">
             <Button
               variant="outline"
