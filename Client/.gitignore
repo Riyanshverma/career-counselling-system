@@ -1,7 +1,11 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 node_modules
 
 .env
 =======
 node_modules
 >>>>>>> f8d1bf8 (Add .gitignore file to exclude node_modules directory)
+=======
+node_modules
+>>>>>>> f8d1bf8f01ebbe70a43dbcaff55e1ac45b568098
