@@ -6,7 +6,7 @@ const FeaturesSection = () => {
   const [_, setCarouselApi] = useState();
 
   return (
-    <section className="relative w-full py-10 flex flex-col items-center justify-center overflow-hidden mb-4">
+    <section id="features" className="relative w-full py-10 flex flex-col items-center justify-center overflow-hidden mb-4">
       <div className="relative mx-auto w-full px-8 text-center z-10">
         <h2 className="bebas-neue text-7xl tracking-wider mb-8">
           Powerful

@@ -15,9 +15,9 @@ const Footer = () => {
           zIndex: 0,
         }}
       />
-      <div className="relative z-10 w-full text-center">
+      {/* <div className="relative z-10 w-full text-center">
         Things wll be craxy from here...
-      </div>
+      </div> */}
     </footer>
   );
 };

@@ -5,7 +5,7 @@ import { solutionSteps } from "..";
 
 const SolutionSection = () => {
 	return (
-		<section className="relative min-h-[75vh] py-10 flex flex-col items-center justify-center overflow-hidden mb-4">
+		<section id="solution" className="relative min-h-[75vh] py-10 flex flex-col items-center justify-center overflow-hidden mb-4">
 			{/* Background Image Overlay */}
 			<div
 				className="absolute inset-0 w-full h-full"
