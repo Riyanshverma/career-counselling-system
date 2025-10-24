@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Stepper, StepperIndicator, StepperItem, StepperTrigger } from "@/Components/ui/stepper";
 import { Button } from "@/Components/ui/button";
 import { howItWorksSteps } from "..";
+import { Link } from "react-router-dom";
 
 const HowItWorksSection = () => {
   const [activeStep, setActiveStep] = useState(1);
@@ -47,9 +48,11 @@ const HowItWorksSection = () => {
                   <p className="lora text-lg text-center">
                     {activeContent.description}
                   </p>
-                  <Button className="mt-2.5 w-fit mx-auto" size="lg">
-                    {activeContent.buttonText}
-                  </Button>
+                  <Link to="/user/signup">
+                    <Button className="mt-2.5 w-fit mx-auto" size="lg">
+                      {activeContent.buttonText}
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </div>

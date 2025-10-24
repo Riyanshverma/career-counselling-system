@@ -1,5 +1,6 @@
 import { Button } from '@/Components/ui/button';
 import { bgImg } from '@/Assets';
+import { Link } from 'react-router-dom';
 
 const HeroSection = () => {
   return (
@@ -27,9 +28,12 @@ const HeroSection = () => {
         <p className="arimo text-6xl text-black">
           Turn potential into a step-by-step career plan
         </p>
-        <Button className="mt-4 px-8 py-6 text-xl text-white rounded-lg shadow-lg transition-all duration-300 hover:scale-105">
-          Start free assessment
-        </Button>
+        <Link to="/user/signup">
+          <Button
+            className="mt-4 px-8 py-6 text-xl text-white rounded-lg shadow-lg transition-all duration-300 hover:scale-105">
+            Start free assessment
+          </Button>
+        </Link>
       </div>
     </section>
   );

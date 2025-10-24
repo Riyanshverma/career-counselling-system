@@ -57,17 +57,17 @@ const Header = () => {
         <div className="flex items-center space-x-2 sm:space-x-4">
           <Link to="/user/login">
             <Button
-            variant="outline"
+              variant="outline"
               className="text-white hover:bg-white hover:text-black text-base font-normal bg-transparent"
             >
               Log in
             </Button>
           </Link>
           <span className="h-8 w-px bg-white mx-2" />
-          <Link to="/signup">
-            <Button 
-            variant="outline"
-            className="bg-white text-black hover:bg-transparent hover:text-white text-base font-normal">
+          <Link to="/user/signup">
+            <Button
+              variant="outline"
+              className="bg-white text-black hover:bg-transparent hover:text-white text-base font-normal">
               Sign up
             </Button>
           </Link>
