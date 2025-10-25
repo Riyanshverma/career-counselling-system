@@ -6,10 +6,12 @@ import { Input } from '@/Components/ui/input';
 import { Label } from '@/Components/ui/label';
 import { Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
 
 const UserAuthForm = ({ mode }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const navigate = useNavigate()
 
   const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm({
     mode: 'onChange',
@@ -28,12 +30,10 @@ const UserAuthForm = ({ mode }) => {
 
   const onSubmit = async (data) => {
     try {
-        toast.success("Yellow")
-      console.log('Form Data:', data);
-      // TODO: Add your authentication logic here
-      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate API call
+      navigate("/user/dashboard")
+      toast.success("Login Successfully")
     } catch (error) {
-      console.error('Error:', error);
+      toast.error(error.message);
     }
   };
 

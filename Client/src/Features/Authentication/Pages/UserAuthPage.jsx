@@ -61,5 +61,3 @@ const UserAuthPage = () => {
 };
 
 export default UserAuthPage;
-
-
