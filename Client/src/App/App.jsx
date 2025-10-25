@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { Toaster } from '@/Components/ui/sonner'
 import { LandingPage } from '@/Features/Home'
 import { UserAuthPage } from '@/Features/Authentication'
+import { UserDashboard } from '@/Features/Dashboard'
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
             <Routes>
               <Route path='login' element={<UserAuthPage />} />
               <Route path='signup' element={<UserAuthPage />} />
+              <Route path='dashboard' element={<UserDashboard />} />
             </Routes>
           } />
 
