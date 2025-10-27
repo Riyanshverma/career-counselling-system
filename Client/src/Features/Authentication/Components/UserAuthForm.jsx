@@ -30,8 +30,9 @@ const UserAuthForm = ({ mode }) => {
 
   const onSubmit = async (data) => {
     try {
-      navigate("/user/dashboard")
-      toast.success("Login Successfully")
+      // TODO: Athenticated the user and then proceed here...
+      navigate('/user/dashboard')
+      toast.success("Welcome")
     } catch (error) {
       toast.error(error.message);
     }
@@ -74,7 +75,7 @@ const UserAuthForm = ({ mode }) => {
             </div>
           </div>
         )}
-        
+
         <div>
           <Label htmlFor="email">Email</Label>
           <Input
@@ -93,7 +94,7 @@ const UserAuthForm = ({ mode }) => {
             <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
           )}
         </div>
-        
+
         <div>
           <Label htmlFor="password">Password</Label>
           <div className="relative">
@@ -125,7 +126,7 @@ const UserAuthForm = ({ mode }) => {
             <p className="text-red-500 text-sm mt-1">{errors.password.message}</p>
           )}
         </div>
-        
+
         {mode === 'signup' && (
           <div>
             <Label htmlFor="confirmPassword">Confirm Password</Label>
@@ -156,7 +157,7 @@ const UserAuthForm = ({ mode }) => {
             )}
           </div>
         )}
-        
+
         <Button
           type="submit"
           className="w-full bg-black text-white hover:bg-gray-800 rounded-lg py-2 mt-2"
@@ -187,6 +188,19 @@ const UserAuthForm = ({ mode }) => {
           </>
         )}
       </div>
+      {mode !== 'signup' && (
+        <div className="mt-6 mx-auto max-w-md bg-gray-100 rounded-lg shadow p-3 text-center">
+          <h4 className="text-lg font-semibold text-black mb-2">Demo Credentials</h4>
+          <div className="flex flex-col items-center gap-2 text-gray-700 text-sm">
+            <div>
+              <span className="font-medium">Email:</span> tempuser@gmail.com
+            </div>
+            <div>
+              <span className="font-medium">Password:</span> Aa1111
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
