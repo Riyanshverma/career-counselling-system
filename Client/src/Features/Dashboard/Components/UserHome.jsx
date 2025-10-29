@@ -11,7 +11,7 @@ const UserHome = () => {
           </h1>
         </div>
       </div>
-      <div className="fixed left-1/2 -translate-x-1/2 w-full z-20">
+      <div className="fixed left-1/2 -translate-x-1/2 w-full z-20 -mt-20">
         <div>
           <AIChatInput />
         </div>
