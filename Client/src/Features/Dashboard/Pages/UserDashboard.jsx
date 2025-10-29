@@ -1,11 +1,31 @@
-import React from 'react'
-import { UserDashboardHeader } from '..'
+import React, { useState, useEffect } from 'react'
+import { UserDashboardHeader, UserHome, UserTestResults } from '..'
 import { footerImg } from '@/Assets'
+import { useLocation } from 'react-router-dom'
 
 const UserDashboard = () => {
+  const location = useLocation()
+  const [activeTab, setActiveTab] = useState('home')
+
+  useEffect(() => {
+    if (location.state?.tab) {
+      setActiveTab(location.state.tab)
+      window.history.replaceState({}, document.title)
+    }
+  }, [location.state])
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'home':
+        return <UserHome />
+      case 'test-results':
+        return <UserTestResults />
+      default:
+        return <UserHome />
+    }
+  }
   return (
     <div className="relative min-h-screen overflow-hidden">
-      {/* Background Image */}
       <div
         className="absolute inset-0 w-full h-full"
         style={{
@@ -16,11 +36,10 @@ const UserDashboard = () => {
           zIndex: 0,
         }}
       />
-      {/* Content */}
       <div className="relative z-10 min-h-screen flex flex-col">
-        <UserDashboardHeader />
+        <UserDashboardHeader activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-6">
-          {/* ...dashboard content... */}
+          {renderContent()}
         </main>
       </div>
     </div>
