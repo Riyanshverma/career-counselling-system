@@ -8,7 +8,7 @@ const navigationItems = [
   { name: 'Test Result', key: 'test-results' },
 ];
 
-const UserDashboardHeader = ({ activeTab, setActiveTab, onTestsPage }) => {
+const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -16,7 +16,7 @@ const UserDashboardHeader = ({ activeTab, setActiveTab, onTestsPage }) => {
   };
 
   const handleTabClick = (key, event) => {
-    if (onTestsPage) {
+    if (onTestPage) {
       event.preventDefault()
       navigate('/user/dashboard', { state: { tab: key } })
     } else {
@@ -29,7 +29,7 @@ const UserDashboardHeader = ({ activeTab, setActiveTab, onTestsPage }) => {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center space-x-8">
-          <Link to="/user/dashboard" className="bebas-neue text-4xl tracking-wider">
+          <Link to="/user/dashboard" className="bebas-neue text-4xl tracking-wider hover:text-emerald-500">
             Trajectory
           </Link>
         </div>
