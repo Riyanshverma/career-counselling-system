@@ -8,19 +8,28 @@ const navigationItems = [
   { name: 'Test Result', key: 'test-results' },
 ];
 
-const UserDashboardHeader = () => {
+const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
     navigate('/user/login');
   };
 
+  const handleTabClick = (key, event) => {
+    if (onTestPage) {
+      event.preventDefault()
+      navigate('/user/dashboard', { state: { tab: key } })
+    } else {
+      setActiveTab(key)
+    }
+  }
+
   return (
     <header className="bg-black text-white p-4 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center space-x-8">
-          <Link to="/dashboard" className="bebas-neue text-4xl tracking-wider">
+          <Link to="/user/dashboard" className="bebas-neue text-4xl tracking-wider hover:text-emerald-500">
             Trajectory
           </Link>
         </div>
@@ -33,8 +42,9 @@ const UserDashboardHeader = () => {
                 <NavigationMenuItem key={item.name}>
                   <NavigationMenuLink asChild>
                     <Link
-                      to={item.href}
-                      className="text-white text-base px-2 py-3 hover:bg-white hover:text-black rounded-md"
+                      to="#"
+                      className={`text-base px-2 py-3 rounded-md ${activeTab === item.key ? "bg-white text-black" : "hover:text-emerald-500"}`}
+                      onClick={(event) => handleTabClick(item.key, event)}
                     >
                       {item.name}
                     </Link>
@@ -46,10 +56,10 @@ const UserDashboardHeader = () => {
         </div>
 
         <div className="arimo flex items-center space-x-2 sm:space-x-4">
-          <Link to="/dashboard/take-test">
+          <Link to="/user/take-test">
             <Button
               variant="outline"
-              className="text-white hover:bg-white hover:text-black text-base font-normal bg-transparent"
+              className="text-white hover:bg-white hover:text-black text-base bg-transparent"
             >
               Take Test
             </Button>
@@ -57,7 +67,7 @@ const UserDashboardHeader = () => {
           <span className="h-8 w-px bg-white mx-2" />
           <Button
             variant="outline"
-            className="bg-white text-black hover:bg-transparent hover:text-white text-base font-normal"
+            className="bg-white text-black hover:bg-transparent hover:text-white text-base"
             onClick={handleLogout}
           >
             Logout
