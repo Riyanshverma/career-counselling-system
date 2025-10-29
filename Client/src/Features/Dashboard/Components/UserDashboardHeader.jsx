@@ -59,7 +59,7 @@ const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
           <Link to="/user/take-test">
             <Button
               variant="outline"
-              className="text-white hover:bg-white hover:text-black text-base font-normal bg-transparent"
+              className="text-white hover:bg-white hover:text-black text-base bg-transparent"
             >
               Take Test
             </Button>
@@ -67,7 +67,7 @@ const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
           <span className="h-8 w-px bg-white mx-2" />
           <Button
             variant="outline"
-            className="bg-white text-black hover:bg-transparent hover:text-white text-base font-normal"
+            className="bg-white text-black hover:bg-transparent hover:text-white text-base"
             onClick={handleLogout}
           >
             Logout

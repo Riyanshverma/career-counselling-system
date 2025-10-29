@@ -37,7 +37,7 @@ const TestPage = () => {
             </div>
             <Button
               variant="outline"
-              className="flex items-center gap-2 hover:bg-black hover:text-white"
+              className="border-black flex items-center gap-2 hover:bg-black hover:text-white text-base"
               onClick={() => navigate(-1)}
             >
               <ArrowLeft className="w-4 h-4" />
