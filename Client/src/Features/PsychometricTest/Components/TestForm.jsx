@@ -14,11 +14,7 @@ const ratingScale = [
 const TestForm = () => {
   const riasecQuestions = useMemo(() => [...TestQuestions.RIASEC].sort(() => Math.random() - 0.5), [TestQuestions.RIASEC])
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting }
-  } = useForm({
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     mode: 'onSubmit',
     defaultValues: { responses: {} }
   })
@@ -29,7 +25,7 @@ const TestForm = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="lora space-y-6 text-black">
+    <form onSubmit={handleSubmit(onSubmit)} className="lora space-y-6 text-white">
       {riasecQuestions.map((question) => {
         const fieldName = `responses.${question.code}`
         const fieldError = errors.responses?.[question.code]
@@ -37,7 +33,7 @@ const TestForm = () => {
         return (
           <div
             key={question.code}
-            className="rounded-2xl bg-white px-4 py-3"
+            className="rounded-2xl bg-black px-4 py-2"
           >
             <div className="flex flex-row gap-3 items-center justify-between">
               <div className="flex flex-col">
@@ -66,7 +62,7 @@ const TestForm = () => {
                       />
                       <label
                         htmlFor={inputId}
-                        className="flex flex-col items-center justify-center rounded-full border border-black px-3 py-2 text-xs font-medium hover:bg-black hover:text-white peer-checked:bg-black peer-checked:text-white"
+                        className="flex flex-col items-center justify-center rounded-full border-[1.5px] border-white px-3 py-2 text-xs font-medium hover:bg-white hover:text-black peer-checked:bg-white peer-checked:text-black"
                       >
                         <span className="text-base font-medium">
                           {option.value}
@@ -84,10 +80,11 @@ const TestForm = () => {
 
       <div className="flex justify-center">
         <Button
-          variant="outline"
+          // variant="outline"
           type="submit"
-          className="bg-transparent text-white text-base"
+          className="bg-white border border-white text-black hover:bg-transparent hover:text-white text-lg"
           disabled={isSubmitting}
+          size="lg"
         >
           {isSubmitting ? 'Submitting...' : 'Submit Responses'}
         </Button>
