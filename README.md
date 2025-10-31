@@ -12,4 +12,4 @@ The Career Counselling System is a comprehensive platform designed to assist ind
 To get started with the project, clone the repository and follow the setup instructions in the documentation.
 
 ## Contributing
-Contributions are welcome! Please read the contributing guidelines before submitting a pull request.
+Contributions are welcome! Please read the contributing guidelines before submitting a pull request. Thank You !
