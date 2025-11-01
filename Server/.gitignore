@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Logs
 logs
 *.log
@@ -149,7 +148,3 @@ dist/
 
 # Public directory
 public/
-=======
-node_modules
-.env
->>>>>>> df13c79 (Added riasec code notebook)
