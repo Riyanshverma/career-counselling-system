@@ -7,7 +7,7 @@ const UserHome = () => {
       <div className="w-full mx-auto">
         <div className="text-center">
           <h1 className="lora text-5xl text-black mt-24">
-            Start a conversation to discover your ideal career path.
+            Start a conversation to discover your ideal career path
           </h1>
         </div>
       </div>
