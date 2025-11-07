@@ -1,19 +1,21 @@
-import dotenv from "dotenv"
 import express from "express"
 import cors from "cors"
 import cookieParser from 'cookie-parser'
-import authRoutes from './Routes/auth.routes.js'
-
-dotenv.config({path: "../.env"})
+import bodyParser from "body-parser"
 
 const app = express()
 
-// Middleware
-app.use(cors())
-app.use(express.json())
+app.use(cors({
+    origin: process.env.CORS_ORIGIN,
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+    allowedHeaders: ['Content-Type']
+}))
+app.use(bodyParser.urlencoded({ extended: true }))
+app.use(bodyParser.json())
 app.use(cookieParser())
 
-// Routes
-app.use('/api/auth', authRoutes)
+import { userAuthRoutes } from './Routes/index.js'
+app.use('/user', userAuthRoutes)
 
 export { app }
