@@ -1,3 +1,5 @@
 import { signUp } from "./auth.controller.js";
 
-export { signUp }
+import { evaluateTest } from "./test.controller.js";
+
+export { signUp, evaluateTest }

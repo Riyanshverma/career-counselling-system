@@ -15,7 +15,9 @@ app.use(bodyParser.urlencoded({ extended: true }))
 app.use(bodyParser.json())
 app.use(cookieParser())
 
-import { userAuthRoutes } from './Routes/index.js'
-app.use('/user', userAuthRoutes)
+import { authRoutes, testRoutes } from './Routes/index.js'
+app.use('/user', authRoutes)
+app.use('/user', testRoutes)
+
 
 export { app }
