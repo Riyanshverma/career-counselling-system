@@ -1,13 +1,13 @@
 import { supabaseService } from '../Services/index.js'
 import { generateToken } from '../Utils/index.js'
 
-const userSignUp = async (req, res) => {
+const signUp = async (req, res) => {
     try {
         const { email, password, first_name, last_name } = req.body
         if(!email || !password || !first_name || !last_name) {
             return res.status(400).json({
                 success: false,
-                error: `Missing fields required.`
+                message: `Missing fields required.`
             })
         }
 
@@ -15,7 +15,7 @@ const userSignUp = async (req, res) => {
         if (identity_response) {
             return res.status(409).json({
                 success: false,
-                error: `User already exists.`
+                message: `User already exists.`
             })
         }
 
@@ -47,4 +47,4 @@ const userSignUp = async (req, res) => {
     }
 }
 
-export { userSignUp }
+export { signUp }
