@@ -16,7 +16,7 @@ const TestForm = () => {
 
   const onSubmit = async (data) => {
     try {
-      console.log(data)
+      console.log("This is the data: ", data)
       const result = await testService.submitTestResponse(data)
       // if(!result.success) {
       //   throw new Error(result.message)
