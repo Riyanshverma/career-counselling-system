@@ -7,6 +7,7 @@ import { Label } from '@/Components/ui/label';
 import { Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
+import { authService } from '@/Services';
 
 const UserAuthForm = ({ mode }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -30,9 +31,18 @@ const UserAuthForm = ({ mode }) => {
 
   const onSubmit = async (data) => {
     try {
-      // TODO: Athenticated the user and then proceed here...
+      let result
+      if(mode === 'signup') {
+        result = await authService.signUp(data)
+      } else {
+        result = await authService.logIn(data)
+      }
+      if(!result.success) {
+        throw new Error(result.message)
+      }
+      // TODO: Store the user info in store...
       navigate('/user/dashboard')
-      toast.success("Welcome")
+      toast.success(result.message)
     } catch (error) {
       toast.error(error.message);
     }

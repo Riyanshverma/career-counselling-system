@@ -1,1 +1,0 @@
-// TODO: This file will have all the authentication stuff, having a class-based implementation

@@ -1,3 +1,3 @@
-import { userSignUp } from "./auth.controller.js";
+import { signUp } from "./auth.controller.js";
 
-export { userSignUp }
+export { signUp }
