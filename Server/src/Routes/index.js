@@ -1,3 +1,4 @@
-import userAuthRoutes from './auth.routes.js'
+import authRoutes from './auth.routes.js'
+import testRoutes from './test.routes.js'
 
-export { userAuthRoutes }
+export { authRoutes, testRoutes }

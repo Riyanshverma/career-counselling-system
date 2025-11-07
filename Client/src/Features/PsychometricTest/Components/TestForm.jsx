@@ -2,6 +2,8 @@ import React, { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { TestQuestions, riasecRatingScale, bigFiveRatingScale } from '..'
 import { Button } from '@/Components/ui/button'
+import { testService } from '@/Services'
+import { toast } from 'sonner'
 
 const TestForm = () => {
   const riasecQuestions = useMemo(() => [...TestQuestions.RIASEC].sort(() => Math.random() - 0.5), [TestQuestions.RIASEC])
@@ -12,9 +14,19 @@ const TestForm = () => {
     defaultValues: { responses: {} }
   })
 
-  const onSubmit = (data) => {
-    console.log('RIASEC responses:', data.responses)
-    // TODO: send responses to API or state manager
+  const onSubmit = async (data) => {
+    try {
+      console.log(data)
+      const result = await testService.submitTestResponse(data)
+      // if(!result.success) {
+      //   throw new Error(result.message)
+      // }
+
+      // console.log(result)
+      // toast.success(result.message)
+    } catch (error) {
+      toast.error(error.message)
+    }
   }
 
   return (
