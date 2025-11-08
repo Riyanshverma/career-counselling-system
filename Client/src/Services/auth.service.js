@@ -15,7 +15,7 @@ class AuthService {
                 { email, password, first_name, last_name },
                 { headers: { 'Content-Type': 'application/json' } }
             )
-            
+
             return {
                 success: response?.data?.success,
                 message: response?.data?.message,
@@ -36,11 +36,26 @@ class AuthService {
                 { email, password },
                 { headers: { 'Content-Type': 'application/json' } }
             )
-            
+
             return {
                 success: response?.data?.success,
                 message: response?.data?.message,
                 data: response?.data?.data
+            }
+        } catch (error) {
+            return {
+                success: error?.response?.data?.success,
+                message: error?.response?.data?.message
+            }
+        }
+    }
+
+    async logOut() {
+        try {
+            const response = await this.apiClient.post('/user/auth/logout')
+            return {
+                success: response?.data?.success,
+                message: response?.data?.message
             }
         } catch (error) {
             return {

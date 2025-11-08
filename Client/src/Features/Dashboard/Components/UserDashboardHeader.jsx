@@ -2,6 +2,8 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/Components/ui/button';
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from '@/Components/ui/navigation-menu';
+import { toast } from 'sonner';
+import { authService } from '@/Services';
 
 const navigationItems = [
   { name: 'Home', key: 'home' },
@@ -11,8 +13,18 @@ const navigationItems = [
 const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    navigate('/user/login');
+  const handleLogout = async () => {
+    try {
+      const result = await authService.logOut()
+      if(!result.success) {
+        throw new Error(result.message)
+      }
+      toast.success(result.message)
+    } catch(error) {
+      toast.error(error.message)
+    } finally {
+      navigate('/user/login')
+    }
   };
 
   const handleTabClick = (key, event) => {
