@@ -1,27 +1,29 @@
-import { verifyToken } from "../Utils/index.js";
+import jwt from 'jsonwebtoken';
+import { body } from 'express-validator';
 
-const authenticateToken = (req, res, next) => {
+export const validateSignUp = [
+    body('email').isEmail().normalizeEmail(),
+    body('password').isLength({ min: 6 }),
+    body('firstName').notEmpty(),
+    body('lastName').notEmpty()
+]
+
+export const validateSignIn = [
+    body('email').isEmail().normalizeEmail(),
+    body('password').notEmpty()
+]
+
+export const verifyToken = (req, res, next) => {
     try {
-        const token = req.cookies.token
+        const token = req.cookies.token || req.headers.authorization?.split(' ')[1]
         if (!token) {
-            return res.status(401).json({
-                success: false,
-                message: `Authentication required, please log in.`
-            })
+            return res.status(401).json({ error: 'Access denied' })
         }
 
-        const decoded = verifyToken(token)
-        if(!decoded || !decoded.user_id || !decoded.email) {
-            throw new Error(`Token is invalid or missing user information.`)
-        }
+        const decoded = jwt.verify(token, process.env.JWT_SECRET)
+        req.user = decoded
         next()
     } catch (error) {
-        return res.status(401).json({
-            success: false,
-            message: `Invalid or expired token`,
-            error: error.message
-        })
+        res.status(401).json({ error: 'Invalid token' })
     }
 }
-
-export { authenticateToken }
