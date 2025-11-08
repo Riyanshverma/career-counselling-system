@@ -104,19 +104,19 @@ const TestQuestions = {
 };
 
 const riasecRatingScale = [
-  { value: '1', label: 'Dislike' },
-  { value: '2', label: 'Slightly Dislike' },
-  { value: '3', label: 'Neutral' },
-  { value: '4', label: 'Slightly Enjoy' },
-  { value: '5', label: 'Enjoy' }
+  { value: 1, label: 'Dislike' },
+  { value: 2, label: 'Slightly Dislike' },
+  { value: 3, label: 'Neutral' },
+  { value: 4, label: 'Slightly Enjoy' },
+  { value: 5, label: 'Enjoy' }
 ]
 
 const bigFiveRatingScale = [
-  { value: '1', label: 'Disagree' },
-  { value: '2', label: 'Slightly Disagree' },
-  { value: '3', label: 'Neutral' },
-  { value: '4', label: 'Slightly Agree' },
-  { value: '5', label: 'Agree' }
+  { value: 1, label: 'Disagree' },
+  { value: 2, label: 'Slightly Disagree' },
+  { value: 3, label: 'Neutral' },
+  { value: 4, label: 'Slightly Agree' },
+  { value: 5, label: 'Agree' }
 ]
 
 export { TestQuestions, riasecRatingScale, bigFiveRatingScale };

@@ -1,4 +1,5 @@
-import { riasec_codes, bigFive_codes } from "../Data/index.js";
+import { riasec_codes, bigfive_codes } from "../Data/index.js";
+import { modelService } from "../Services/index.js";
 
 const evaluateTest = async (req, res) => {
     try {
@@ -10,18 +11,27 @@ const evaluateTest = async (req, res) => {
             })
         }
 
-        const riasec_values = riasec_codes.map(code => responses[code]);
-        // const riasec_scores = await 
-
-
-
-
-
+        const riasec_values = riasec_codes.map(code => Number(responses[code]));
+        const riasec_prediction = await modelService.predict('riasec', riasec_values)
         
-        const bigFive_values = bigFive_codes.map(code => responses[code]);
+        const bigfive_values = bigfive_codes.map(code => Number(responses[code]));
+        const bigfive_prediction = await modelService.predict('bigfive', bigfive_values)
+
+        return res.status(200).json({
+            success: true,
+            message: "Test evaluated successfully.",
+            data: {
+                riasec: riasec_prediction,
+                bigfive: bigfive_prediction
+            }
+        });
 
     } catch (error) {
-        // handle error
+        return res.status(500).json({
+            success: false,
+            message: `An error occurred while evaluating test.`,
+            error: error.message
+        })
     }
 }
 
