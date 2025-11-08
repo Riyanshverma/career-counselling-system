@@ -30,7 +30,24 @@ const UserAuthForm = ({ mode }) => {
 
   const onSubmit = async (data) => {
     try {
-      // TODO: Athenticated the user and then proceed here...
+      const formatteddata = {
+        email: data.email,
+        password: data.password,
+        firstName: data.first_name,
+        lastName: data.last_name,
+      }
+      const endpoint = mode === 'signup' ? ' http://localhost:5000/api/auth/signup' : ' http://localhost:5000/api/auth/signIn';
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formatteddata)
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Something went wrong');
+      }
+
       navigate('/user/dashboard')
       toast.success("Welcome")
     } catch (error) {

@@ -20,3 +20,8 @@ export const verifyToken = (req, res, next) => {
         res.status(401).json({ error: 'Invalid token' })
     }
 }
+
+export const validateSignIn = [
+    body('email').isEmail().normalizeEmail(),
+    body('password').notEmpty()
+]
