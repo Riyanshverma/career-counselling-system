@@ -3,7 +3,7 @@ import { Toaster } from '@/Components/ui/sonner'
 import { LandingPage } from '@/Features/Home'
 import { UserAuthPage } from '@/Features/Authentication'
 import { UserDashboard } from '@/Features/Dashboard'
-import { TestPage } from '@/Features/PsychometricTest'
+import { TestPage, TestResultPage } from '@/Features/PsychometricTest'
 
 function App() {
   return (
@@ -17,6 +17,7 @@ function App() {
               <Route path='signup' element={<UserAuthPage />} />
               <Route path='dashboard' element={<UserDashboard />} />
               <Route path='take-test' element={<TestPage />} />
+              <Route path='test-result' element={<TestResultPage />} />
             </Routes>
           } />
 

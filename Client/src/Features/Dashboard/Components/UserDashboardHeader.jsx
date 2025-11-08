@@ -7,10 +7,10 @@ import { authService } from '@/Services';
 
 const navigationItems = [
   { name: 'Home', key: 'home' },
-  { name: 'Test Result', key: 'test-results' },
+  { name: 'Test Results', key: 'test-results' },
 ];
 
-const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
+const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage, onTestResultPage }) => {
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -28,7 +28,7 @@ const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
   };
 
   const handleTabClick = (key, event) => {
-    if (onTestPage) {
+    if (onTestPage || onTestResultPage) {
       event.preventDefault()
       navigate('/user/dashboard', { state: { tab: key } })
     } else {
