@@ -1,3 +1,3 @@
-import { generateToken } from "./jwt.utils.js";
+import { generateToken, verifyToken } from "./jwt.utils.js";
 
-export { generateToken }
+export { generateToken, verifyToken }

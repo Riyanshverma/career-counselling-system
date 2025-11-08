@@ -1,14 +1,27 @@
-import jwt from 'jsonwebtoken'
+import { verifyToken } from "../Utils/index.js";
 
-export const verifyToken = (req, res, next) => {
+const authenticateToken = (req, res, next) => {
     try {
-        const token = req.cookies.token || req.headers.authorization?.split(' ')[1]
-        if (!token) return res.status(401).json({ error: 'Access denied' })
-        
-        const decoded = jwt.verify(token, process.env.JWT_SECRET)
-        req.user = decoded
+        const token = req.cookies.token
+        if (!token) {
+            return res.status(401).json({
+                success: false,
+                message: `Authentication required, please log in.`
+            })
+        }
+
+        const decoded = verifyToken(token)
+        if(!decoded || !decoded.user_id || !decoded.email) {
+            throw new Error(`Token is invalid or missing user information.`)
+        }
         next()
     } catch (error) {
-        res.status(401).json({ error: 'Invalid token' })
+        return res.status(401).json({
+            success: false,
+            message: `Invalid or expired token`,
+            error: error.message
+        })
     }
 }
+
+export { authenticateToken }

@@ -8,4 +8,12 @@ const generateToken = (payload) => {
     )
 }
 
-export { generateToken }
+const verifyToken = (token) => {
+    try {
+        return jwt.verify(token, process.env.JWT_SECRET)
+    } catch (error) {
+        throw new Error(`Invalid or expired access token`)
+    }
+}
+
+export { generateToken, verifyToken }
