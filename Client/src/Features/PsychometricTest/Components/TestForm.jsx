@@ -18,12 +18,11 @@ const TestForm = () => {
     try {
       console.log("This is the data: ", data)
       const result = await testService.submitTestResponse(data)
-      // if(!result.success) {
-      //   throw new Error(result.message)
-      // }
-
-      // console.log(result)
-      // toast.success(result.message)
+      if(!result.success) {
+        throw new Error(result.message)
+      }
+      // TODO: Save the data in the store...
+      toast.success(result.message)
     } catch (error) {
       toast.error(error.message)
     }

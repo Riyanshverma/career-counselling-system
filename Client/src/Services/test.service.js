@@ -15,6 +15,12 @@ class TestService {
                 data,
                 { headers: { 'Content-Type': 'application/json' } }
             )
+
+            return {
+                success: response?.data?.success,
+                message: response?.data?.message,
+                data: response?.data?.data
+            }
         } catch (error) {
             return {
                 success: error?.response?.data?.success,
