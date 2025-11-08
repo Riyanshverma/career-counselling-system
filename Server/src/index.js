@@ -1,16 +1,19 @@
 import { app } from "./app.js";
-import { db } from "./Database/supabase.connection.js";
+import { connectDB } from "./Database/index.js";
 
-(async()=>{
-    try {
-        app.listen(process.env.PORT, ()=> {
-            console.log(`Server is running ${process.env.PORT}`);
-            
-        })
+let supabase
 
-        db();
-    } catch (error) {
-        console.log(error);
-        
-    }
+(async () => {
+  try {
+    supabase = await connectDB()
+    const port = process.env.PORT || 8000
+    app.listen(port, () => {
+      console.log(`Server running at port: ${port}`)
+    })
+  } catch (error) {
+    console.error(`Failed to create DB instance and start server: ${error.message}`)
+    process.exit(1);
+  }
 })();
+
+export { supabase }
