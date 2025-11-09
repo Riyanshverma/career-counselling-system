@@ -1,6 +1,6 @@
 import React from 'react'
 
-const UserTestResults = () => {
+const TestResults = () => {
   return (
     <div>
       Dankk
@@ -8,4 +8,4 @@ const UserTestResults = () => {
   )
 }
 
-export default UserTestResults
+export default TestResults

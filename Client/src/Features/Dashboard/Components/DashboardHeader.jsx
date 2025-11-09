@@ -2,25 +2,30 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/Components/ui/button';
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from '@/Components/ui/navigation-menu';
+import { toast } from 'sonner';
+import { authService } from '@/Services';
 
-const navigationItems = [
-  { name: 'Home', key: 'home' },
-  { name: 'Test Result', key: 'test-results' },
-];
-
-const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
+const DashboardHeader = ({ onTestPage, onTestResultPage }) => {
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    navigate('/user/login');
+  const handleLogout = async () => {
+    try {
+      const result = await authService.logOut()
+      if(!result.success) {
+        throw new Error(result.message)
+      }
+      toast.success(result.message)
+    } catch(error) {
+      toast.error(error.message)
+    } finally {
+      navigate('/user/login')
+    }
   };
 
-  const handleTabClick = (key, event) => {
-    if (onTestPage) {
+  const handleTabClick = (event) => {
+    if (onTestPage || onTestResultPage) {
       event.preventDefault()
-      navigate('/user/dashboard', { state: { tab: key } })
-    } else {
-      setActiveTab(key)
+      navigate('/user/dashboard')
     }
   }
 
@@ -38,19 +43,17 @@ const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
         <div className="flex-1 flex justify-center">
           <NavigationMenu className="flex">
             <NavigationMenuList className="arimo gap-4">
-              {navigationItems.map((item) => (
-                <NavigationMenuItem key={item.name}>
+                <NavigationMenuItem>
                   <NavigationMenuLink asChild>
                     <Link
                       to="#"
-                      className={`text-base px-2 py-3 rounded-md ${activeTab === item.key ? "bg-white text-black" : "hover:text-emerald-500"}`}
-                      onClick={(event) => handleTabClick(item.key, event)}
+                      className={`text-base px-2 py-3 rounded-md ${(!onTestPage && !onTestResultPage) ? "bg-white text-black" : "hover:text-emerald-500"}`}
+                      onClick={(event) => handleTabClick(event)}
                     >
-                      {item.name}
+                      Test Results
                     </Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
-              ))}
             </NavigationMenuList>
           </NavigationMenu>
         </div>
@@ -78,4 +81,4 @@ const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage }) => {
   );
 };
 
-export default UserDashboardHeader;
+export default DashboardHeader;

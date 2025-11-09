@@ -4,8 +4,10 @@ import { TestQuestions, riasecRatingScale, bigFiveRatingScale } from '..'
 import { Button } from '@/Components/ui/button'
 import { testService } from '@/Services'
 import { toast } from 'sonner'
+import { useNavigate } from 'react-router-dom'
 
 const TestForm = () => {
+  const navigate = useNavigate()
   const riasecQuestions = useMemo(() => [...TestQuestions.RIASEC].sort(() => Math.random() - 0.5), [TestQuestions.RIASEC])
   const bigFiveQuestions = useMemo(() => [...TestQuestions.BIGFIVE].sort(() => Math.random() - 0.5), [TestQuestions.BIGFIVE])
 
@@ -16,12 +18,12 @@ const TestForm = () => {
 
   const onSubmit = async (data) => {
     try {
-      console.log("This is the data: ", data)
       const result = await testService.submitTestResponse(data)
       if(!result.success) {
         throw new Error(result.message)
       }
-      // TODO: Save the data in the store...
+      // TODO: Save the data in the store and then navigate...
+      navigate('/user/test-result')
       toast.success(result.message)
     } catch (error) {
       toast.error(error.message)
@@ -62,7 +64,7 @@ const TestForm = () => {
                         type="radio"
                         value={option.value}
                         className="peer sr-only"
-                        {...register(fieldName, { required: true })}
+                        {...register(fieldName, { required: false })}
                       />
                       <label
                         htmlFor={inputId}
@@ -114,7 +116,7 @@ const TestForm = () => {
                         type="radio"
                         value={option.value}
                         className="peer sr-only"
-                        {...register(fieldName, { required: true })}
+                        {...register(fieldName, { required: false })}
                       />
                       <label
                         htmlFor={inputId}

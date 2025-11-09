@@ -4,7 +4,7 @@ import { modelService } from "../Services/index.js";
 const evaluateTest = async (req, res) => {
     try {
         const { responses } = req.body
-        if(!responses) {
+        if (Object.values(responses).some((val) => val === null)) {
             return res.status(400).json({
                 success: false,
                 message: `Missing fields required.`
@@ -26,7 +26,7 @@ const evaluateTest = async (req, res) => {
             }
         });
 
-    } catch (error) {
+    } catch(error) {
         return res.status(500).json({
             success: false,
             message: `An error occurred while evaluating test.`,
@@ -35,4 +35,16 @@ const evaluateTest = async (req, res) => {
     }
 }
 
-export { evaluateTest }
+const jobInterests = async (req, res) => {
+    try {
+        console.log("Hello") 
+    } catch(error) {
+        return res.status(500).json({
+            success: false,
+            message: `An error occurred while finding job interests.`,
+            error: error.message
+        })
+    }
+}
+
+export { evaluateTest, jobInterests }

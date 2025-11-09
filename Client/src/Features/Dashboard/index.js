@@ -1,6 +1,6 @@
-import UserDashboard from "./Pages/UserDashboard";
-import UserDashboardHeader from "./Components/UserDashboardHeader";
-import UserHome from "./Components/UserHome";
-import UserTestResults from "./Components/UserTestResults";
+import Dashboard from "./Pages/Dashboard";
+import DashboardHeader from "./Components/DashboardHeader";
+import Home from "./Components/Home";
+import TestResults from "./Components/TestResults";
 
-export { UserDashboard, UserDashboardHeader, UserHome, UserTestResults }
+export { Dashboard, DashboardHeader, Home, TestResults }

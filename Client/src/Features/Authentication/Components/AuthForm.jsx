@@ -9,7 +9,7 @@ import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { authService } from '@/Services';
 
-const UserAuthForm = ({ mode }) => {
+const AuthForm = ({ mode }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const navigate = useNavigate()
@@ -215,4 +215,4 @@ const UserAuthForm = ({ mode }) => {
   );
 };
 
-export default UserAuthForm;
+export default AuthForm;
