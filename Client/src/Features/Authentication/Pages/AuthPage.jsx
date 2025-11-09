@@ -2,9 +2,9 @@ import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Button } from '@/Components/ui/button';
 import { ArrowLeft } from 'lucide-react';
-import { UserAuthForm } from '..';
+import { AuthForm } from '..';
 
-const UserAuthPage = () => {
+const AuthPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -53,11 +53,11 @@ const UserAuthPage = () => {
         </div>
         <div className="hidden md:block w-px bg-black"></div>
         <div className="w-1/2 flex items-center justify-center px-8 py-6">
-          <UserAuthForm mode={location.pathname.includes('signup') ? 'signup' : 'login'} />
+          <AuthForm mode={location.pathname.includes('signup') ? 'signup' : 'login'} />
         </div>
       </div>
     </div>
   );
 };
 
-export default UserAuthPage;
+export default AuthPage;

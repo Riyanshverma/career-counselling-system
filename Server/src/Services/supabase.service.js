@@ -4,7 +4,7 @@ class SupabaseService {
     async checkIdentity(email, table = 'user_profiles') {
         try {
             const { data, error } = await supabase.from(table).select('id, first_name, last_name, email').eq('email', email.toLowerCase().trim()).maybeSingle()
-            if (error) {
+            if(error){
                 throw error
             }
 
@@ -27,7 +27,7 @@ class SupabaseService {
                     }
                 }
             })
-            if (authError){
+            if(authError){
                 throw authError
             }
 
@@ -38,7 +38,7 @@ class SupabaseService {
                 email: email.toLowerCase().trim(),
                 is_profile_complete: false
             }]).select().single()
-            if (profileError) {
+            if(profileError){
                 await supabase.auth.admin.deleteUser(authData.user.id)
                 throw profileError
             }
@@ -57,28 +57,34 @@ class SupabaseService {
         }
     }
 
-    async signIn(email, password) {
+
+    async logIn(email, password) {
         try {
             const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
                 email: email.toLowerCase().trim(),
                 password
             })
-
-            if (authError) throw authError
-
-            const { data: profileData, error: profileError } = await supabase
-                .from('user_profiles')
-                .select('*')
-                .eq('id', authData.user.id)
-                .single()
-
-            if (profileError) throw profileError
-
-            return {
-                user: authData.user,
-                profile: profileData
+            if(authError){
+                throw authError
             }
+
+            return true
         } catch (error) {
+            console.error(`Error logging in: ${error}`)
+            throw error
+        }
+    }
+
+    async logOut() {
+        try {
+            const { error } = await supabase.auth.signOut()
+            if(error){
+                throw error
+            }
+
+            return true
+        } catch (error) {
+            console.error(`Error logging out: ${error}`)
             throw error
         }
     }

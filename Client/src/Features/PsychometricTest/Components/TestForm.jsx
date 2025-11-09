@@ -6,6 +6,7 @@ import { testService } from '@/Services'
 import { toast } from 'sonner'
 
 const TestForm = () => {
+  const navigate = useNavigate()
   const riasecQuestions = useMemo(() => [...TestQuestions.RIASEC].sort(() => Math.random() - 0.5), [TestQuestions.RIASEC])
   const bigFiveQuestions = useMemo(() => [...TestQuestions.BIGFIVE].sort(() => Math.random() - 0.5), [TestQuestions.BIGFIVE])
 
@@ -62,7 +63,7 @@ const TestForm = () => {
                         type="radio"
                         value={option.value}
                         className="peer sr-only"
-                        {...register(fieldName, { required: true })}
+                        {...register(fieldName, { required: false })}
                       />
                       <label
                         htmlFor={inputId}
@@ -114,7 +115,7 @@ const TestForm = () => {
                         type="radio"
                         value={option.value}
                         className="peer sr-only"
-                        {...register(fieldName, { required: true })}
+                        {...register(fieldName, { required: false })}
                       />
                       <label
                         htmlFor={inputId}
