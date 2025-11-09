@@ -1,78 +1,83 @@
-import { AuthService } from "../Services/supabase.service.js";
-import { validationResult } from "express-validator";
+import { supabaseService } from '../Services/index.js'
+import { generateToken } from '../Utils/index.js'
 
-export class AuthController {
-  static async signUp(req, res) {
+const signUp = async (req, res) => {
     try {
-      const errors = validationResult(req);
-      if (!errors.isEmpty()) {
-        return res.status(400).json({ errors: errors.array() });
-      }
+        const { email, password, first_name, last_name } = req.body
+        if(!email || !password || !first_name || !last_name) {
+            return res.status(400).json({
+                success: false,
+                message: `Missing fields required.`
+            })
+        }
 
-      const { email, password, firstName, lastName } = req.body;
+        const identity_response = await supabaseService.checkIdentity(email)
+        if (identity_response) {
+            return res.status(409).json({
+                success: false,
+                message: `User already exists.`
+            })
+        }
 
-      if (!email || !password || !firstName || !lastName) {
-        return res.status(400).json({
-          error: "Missing required fields",
-        });
-      }
+        const response = await supabaseService.signUp(email, password, first_name, last_name)
 
-      const result = await AuthService.signUp({
-        email,
-        password,
-        firstName,
-        lastName,
-      });
+        const payload = {
+            user_id: response.user.id,
+            email: response.user.email
+        }
+        const token = generateToken(payload)
+        res.cookie('token', token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: 'strict',
+            maxAge: 60 * 60 * 1000
+        })
 
-      res.cookie("token", result.token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
-        maxAge: 24 * 60 * 60 * 1000,
-      });
-
-      return res.status(201).json({
-        message: "User created successfully",
-        data: result,
-      });
+        return res.status(201).json({
+            success: true,
+            message: `User created successfully`,
+            data: response
+        })
     } catch (error) {
-      return res.status(400).json({ error: error.message });
+        return res.status(500).json({
+            success: false,
+            message: `An error occurred while signing up.`,
+            error: error.message
+        })
     }
-  }
+}
 
-  static async signIn(req, res) {
-    try {
-      const errors = validationResult(req);
-      if (!errors.isEmpty()) {
-        return res.status(400).json({ errors: errors.array() });
-      }
-
-      const { email, password } = req.body;
-
-      if (!email || !password) {
-        return res.status(400).json({
-          error: "Email and password are required",
-        });
-      }
-
-      const result = await AuthService.signIn({
-        email,
-        password,
-      });
-
-      res.cookie("token", result.token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
-        maxAge: 24 * 60 * 60 * 1000,
-      });
-
-      return res.status(200).json({
-        message: "Signed in successful",
-        data: result
-      });
-    } catch (error) {
-        return res.status(401).json({error: error.message})
+const signIn = async (req,res) => {
+  try {
+    const {email, password} = req.body
+    if(!email || !password){
+      return res.status(400).json({
+        sucess: false,
+        message: "Email and Password are required"
+      })
     }
+    const response = await supabaseService.signIn(email,password)
+    const payload = {user_id: response.user.id, email: response.user.email}
+    const token = generateToken(payload)
+
+    res.cookie('token', token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: 'strict',
+      maxAge: 60*60*1000
+    })
+    return res.status(200).json({
+      success: true,
+      message: 'Sign in Successful',
+      data: response
+    })
+  } catch (error) {
+    return res.status(401).json({
+      success: false,
+      message: 'Authentication Failed',
+      error: error.message
+    })
   }
 }
+
+export { signUp, signIn }

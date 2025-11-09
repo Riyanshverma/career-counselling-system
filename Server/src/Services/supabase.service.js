@@ -1,52 +1,63 @@
-import { supabase } from '../Database/supabase.client.js'
-import jwt from 'jsonwebtoken'
+import { supabase } from '../index.js'
 
-export class AuthService {
-    static async signUp({ email, password, firstName, lastName }) {
+class SupabaseService {
+    async checkIdentity(email, table = 'user_profiles') {
+        try {
+            const { data, error } = await supabase.from(table).select('id, first_name, last_name, email').eq('email', email.toLowerCase().trim()).maybeSingle()
+            if (error) {
+                throw error
+            }
+
+            return data || false
+        } catch (error) {
+            console.error(`Error checking identity: ${error}`)
+            throw error
+        }
+    }
+
+    async signUp(email, password, first_name, last_name) {
         try {
             const { data: authData, error: authError } = await supabase.auth.signUp({
                 email: email.toLowerCase().trim(),
                 password,
                 options: {
                     data: {
-                        first_name: firstName,
-                        last_name: lastName
+                        first_name,
+                        last_name
                     }
                 }
             })
+            if (authError){
+                throw authError
+            }
 
-            if (authError) throw authError
-
-            const { data: profileData, error: profileError } = await supabase
-                .from('user_profiles')
-                .insert([{
-                    id: authData.user.id,
-                    first_name: firstName,
-                    last_name: lastName,
-                    email: email.toLowerCase().trim(),
-                    is_profile_complete: false
-                }])
-                .select()
-                .single()
-
+            const { data: profileData, error: profileError } = await supabase.from('user_profiles').insert([{
+                id: authData.user.id,
+                first_name,
+                last_name,
+                email: email.toLowerCase().trim(),
+                is_profile_complete: false
+            }]).select().single()
             if (profileError) {
                 await supabase.auth.admin.deleteUser(authData.user.id)
                 throw profileError
             }
 
-            const token = jwt.sign(
-                { userId: authData.user.id, email: authData.user.email },
-                process.env.JWT_SECRET,
-                { expiresIn: '24h' }
-            )
-
-            return { user: authData.user, profile: profileData, token }
+            return {
+                user: {
+                    id: profileData.id,
+                    first_name: profileData.first_name,
+                    last_name: profileData.last_name,
+                    email: profileData.email
+                }
+            }
         } catch (error) {
+            console.error(`Error creating user: ${error}`)
             throw error
         }
     }
 
-    static async signIn({ email, password }) {
+    async signIn(email, password) {
         try {
             const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
                 email: email.toLowerCase().trim(),
@@ -63,15 +74,16 @@ export class AuthService {
 
             if (profileError) throw profileError
 
-            const token = jwt.sign(
-                { userId: authData.user.id, email: authData.user.email },
-                process.env.JWT_SECRET,
-                { expiresIn: '24h' }
-            )
-
-            return { user: authData.user, profile: profileData, token }
+            return {
+                user: authData.user,
+                profile: profileData
+            }
         } catch (error) {
             throw error
         }
     }
 }
+
+const supabaseService = new SupabaseService()
+
+export { supabaseService }

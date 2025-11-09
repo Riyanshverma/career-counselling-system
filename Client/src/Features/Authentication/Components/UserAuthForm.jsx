@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Button } from '@/Components/ui/button';
 import { Input } from '@/Components/ui/input';
 import { Label } from '@/Components/ui/label';
 import { Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
+import { useNavigate } from 'react-router-dom';
+import { authService } from '@/Services';
 
 const UserAuthForm = ({ mode }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm({
     mode: 'onChange',
@@ -29,35 +31,18 @@ const UserAuthForm = ({ mode }) => {
 
   const onSubmit = async (data) => {
     try {
-      const formattedData = {
-        email: data.email,
-        password: data.password,
-        firstName: data.first_name,
-        lastName: data.last_name
-      };
-
-      const endpoint = mode === 'signup' 
-        ? 'http://localhost:5000/api/auth/signup' 
-        : 'http://localhost:5000/api/auth/signin';
-
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        credentials: 'include',
-        body: JSON.stringify(formattedData)
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || 'Something went wrong');
+      let result
+      if(mode === 'signup') {
+        result = await authService.signUp(data)
+      } else {
+        result = await authService.logIn(data)
       }
-
-      navigate('/user/dashboard');
-      toast.success(mode === 'signup' ? 'Account created successfully!' : 'Welcome back!');
+      if(!result.success) {
+        throw new Error(result.message)
+      }
+      // TODO: Store the user info in store...
+      navigate('/user/dashboard')
+      toast.success(result.message)
     } catch (error) {
       toast.error(error.message);
     }
