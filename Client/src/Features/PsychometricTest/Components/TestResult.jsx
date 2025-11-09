@@ -9,6 +9,7 @@ ChartJS.register(LinearScale, PointElement, Tooltip, Legend, CategoryScale)
 
 
 const TestResult = () => {
+  // TODO: Fetch the data from the store...
   const [activeRiasecTrait, setActiveRiasecTrait] = useState('Realistic')
   const [activeBigFiveTrait, setActiveBigFiveTrait] = useState('Extraversion')
 
@@ -65,6 +66,10 @@ const TestResult = () => {
               <span className="text-black">High Score:</span>{' '}
               {traitInfo.riasec[activeRiasecTrait]?.high}
             </p>
+            <p className='text-yellow-500'>
+              <span className="text-black">Mid Score:</span>{' '}
+              {traitInfo.riasec[activeRiasecTrait]?.mid}
+            </p>
             <p className='text-red-500'>
               <span className="text-black">Low Score:</span>{' '}
               {traitInfo.riasec[activeRiasecTrait]?.low}
@@ -105,6 +110,10 @@ const TestResult = () => {
             <p className='text-emerald-500'>
               <span className="text-black">High Score:</span>{' '}
               {traitInfo.bigfive[activeBigFiveTrait]?.high}
+            </p>
+            <p className='text-yellow-500'>
+              <span className="text-black">Mid Score:</span>{' '}
+              {traitInfo.bigfive[activeBigFiveTrait]?.mid}
             </p>
             <p className='text-red-500'>
               <span className="ftext-black">Low Score:</span>{' '}

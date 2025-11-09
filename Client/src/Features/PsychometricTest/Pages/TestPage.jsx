@@ -32,7 +32,7 @@ const TestPage = () => {
                 Take Your Psychometric Test
               </h1>
               <p className="text-red-500">
-                Answer honestly to get the most accurate results.
+                Answer honestly to get the most accurate results
               </p>
             </div>
             <Button

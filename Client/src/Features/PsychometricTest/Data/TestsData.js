@@ -125,36 +125,42 @@ const traitInfo = {
       code: "R",
       description: "Preference for hands-on, practical work with tools, machines, or physical activities.",
       high: "You enjoy working with your hands and prefer concrete results. Drawn to engineering, trades, or outdoor work.",
+      mid: "You can work with physical tasks when needed but don't necessarily seek them out. You're comfortable with a mix.",
       low: "You prefer working with ideas, people, or information rather than manual tasks."
     },
     Investigative: {
       code: "I",
       description: "Interest in analytical thinking, research, and solving complex problems.",
       high: "You're analytical and enjoy investigating how things work. Drawn to science, research, or technology careers.",
+      mid: "You enjoy some analytical thinking but don't need constant intellectual challenges. You balance research with practical work.",
       low: "You prefer practical action or social interaction over theoretical analysis."
     },
     Artistic: {
       code: "A",
       description: "Preference for creative expression, originality, and unstructured environments.",
       high: "You're imaginative and value self-expression. Drawn to arts, design, music, or creative writing.",
+      mid: "You appreciate creativity but don't need constant artistic expression. You work well in varied environments.",
       low: "You prefer structured tasks with clear guidelines over open-ended creative work."
     },
     Social: {
       code: "S",
       description: "Interest in helping, teaching, counseling, or caring for others.",
       high: "You're empathetic and enjoy working with people. Drawn to education, healthcare, or social work.",
+      mid: "You can work well with people but balance social interaction with independent work comfortably.",
       low: "You prefer working independently or with data/objects rather than in caregiving roles."
     },
     Enterprising: {
       code: "E",
       description: "Preference for leadership, persuasion, and business activities.",
       high: "You're confident and enjoy taking charge. Drawn to sales, management, or entrepreneurship.",
+      mid: "You can lead when necessary but are also comfortable in supporting roles. You balance ambition with collaboration.",
       low: "You prefer supporting roles or independent work over leading teams."
     },
     Conventional: {
       code: "C",
       description: "Interest in organized, structured work with clear procedures and attention to detail.",
       high: "You're detail-oriented and value accuracy. Drawn to accounting, administration, or data management.",
+      mid: "You can work with structure when needed but also adapt to less organized situations. You balance detail with flexibility.",
       low: "You find repetitive tasks tedious and prefer variety or unstructured environments."
     }
   },
@@ -163,30 +169,35 @@ const traitInfo = {
       code: "E",
       description: "Measures your preference for social interaction and how energized you feel around others.",
       high: "You're outgoing, talkative, and enjoy being around people. You seek social situations and feel energized by group interactions.",
+      mid: "You're balanced between being social and needing alone time. You're adaptable to both group activities and independent work.",
       low: "You're more reserved and prefer smaller gatherings or solitude. You recharge through quiet time."
     },
     Emotional_Stability: {
       code: "ES",
       description: "Reflects how well you handle stress and manage negative emotions.",
       high: "You remain calm under pressure, bounce back easily from setbacks, and rarely feel anxious or overwhelmed.",
+      mid: "You generally manage stress well but may feel anxious in particularly challenging situations. You experience a normal range of emotions.",
       low: "You may experience stress, anxiety, or mood swings more intensely and find difficult situations harder to manage."
     },
     Agreeableness: {
       code: "A",
       description: "Indicates how cooperative, warm, and considerate you are toward others.",
       high: "You're empathetic, kind, and value harmony. You're supportive, trusting, and prioritize others' needs.",
+      mid: "You balance cooperation with assertiveness. You're considerate but also comfortable standing up for yourself.",
       low: "You're more competitive and direct. You speak your mind and prioritize your goals over social harmony."
     },
     Conscientiousness: {
       code: "C",
       description: "Measures your level of organization, responsibility, and goal-oriented behavior.",
       high: "You're disciplined, reliable, and well-organized. You plan ahead and work systematically toward goals.",
+      mid: "You have reasonable organization and balance planning with flexibility. You can be both structured and spontaneous.",
       low: "You're more spontaneous and flexible. You prefer going with the flow over strict schedules."
     },
     Openness: {
       code: "O",
       description: "Reflects your curiosity, creativity, and willingness to try new things.",
       high: "You're imaginative, curious, and enjoy exploring new ideas. You appreciate art and diverse perspectives.",
+      mid: "You appreciate both new experiences and familiar routines. You balance creativity with practicality.",
       low: "You prefer traditional approaches and familiar routines. You value practicality over novelty."
     }
   }
