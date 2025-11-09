@@ -119,4 +119,135 @@ const bigFiveRatingScale = [
   { value: 5, label: 'Agree' }
 ]
 
-export { TestQuestions, riasecRatingScale, bigFiveRatingScale };
+const traitInfo = {
+  riasec: {
+    Realistic: {
+      code: "R",
+      description: "Preference for hands-on, practical work with tools, machines, or physical activities.",
+      high: "You enjoy working with your hands and prefer concrete results. Drawn to engineering, trades, or outdoor work.",
+      low: "You prefer working with ideas, people, or information rather than manual tasks."
+    },
+    Investigative: {
+      code: "I",
+      description: "Interest in analytical thinking, research, and solving complex problems.",
+      high: "You're analytical and enjoy investigating how things work. Drawn to science, research, or technology careers.",
+      low: "You prefer practical action or social interaction over theoretical analysis."
+    },
+    Artistic: {
+      code: "A",
+      description: "Preference for creative expression, originality, and unstructured environments.",
+      high: "You're imaginative and value self-expression. Drawn to arts, design, music, or creative writing.",
+      low: "You prefer structured tasks with clear guidelines over open-ended creative work."
+    },
+    Social: {
+      code: "S",
+      description: "Interest in helping, teaching, counseling, or caring for others.",
+      high: "You're empathetic and enjoy working with people. Drawn to education, healthcare, or social work.",
+      low: "You prefer working independently or with data/objects rather than in caregiving roles."
+    },
+    Enterprising: {
+      code: "E",
+      description: "Preference for leadership, persuasion, and business activities.",
+      high: "You're confident and enjoy taking charge. Drawn to sales, management, or entrepreneurship.",
+      low: "You prefer supporting roles or independent work over leading teams."
+    },
+    Conventional: {
+      code: "C",
+      description: "Interest in organized, structured work with clear procedures and attention to detail.",
+      high: "You're detail-oriented and value accuracy. Drawn to accounting, administration, or data management.",
+      low: "You find repetitive tasks tedious and prefer variety or unstructured environments."
+    }
+  },
+  bigfive: {
+    Extraversion: {
+      code: "E",
+      description: "Measures your preference for social interaction and how energized you feel around others.",
+      high: "You're outgoing, talkative, and enjoy being around people. You seek social situations and feel energized by group interactions.",
+      low: "You're more reserved and prefer smaller gatherings or solitude. You recharge through quiet time."
+    },
+    Emotional_Stability: {
+      code: "ES",
+      description: "Reflects how well you handle stress and manage negative emotions.",
+      high: "You remain calm under pressure, bounce back easily from setbacks, and rarely feel anxious or overwhelmed.",
+      low: "You may experience stress, anxiety, or mood swings more intensely and find difficult situations harder to manage."
+    },
+    Agreeableness: {
+      code: "A",
+      description: "Indicates how cooperative, warm, and considerate you are toward others.",
+      high: "You're empathetic, kind, and value harmony. You're supportive, trusting, and prioritize others' needs.",
+      low: "You're more competitive and direct. You speak your mind and prioritize your goals over social harmony."
+    },
+    Conscientiousness: {
+      code: "C",
+      description: "Measures your level of organization, responsibility, and goal-oriented behavior.",
+      high: "You're disciplined, reliable, and well-organized. You plan ahead and work systematically toward goals.",
+      low: "You're more spontaneous and flexible. You prefer going with the flow over strict schedules."
+    },
+    Openness: {
+      code: "O",
+      description: "Reflects your curiosity, creativity, and willingness to try new things.",
+      high: "You're imaginative, curious, and enjoy exploring new ideas. You appreciate art and diverse perspectives.",
+      low: "You prefer traditional approaches and familiar routines. You value practicality over novelty."
+    }
+  }
+}
+
+const getChartData = (scores) => {
+  const labels = Object.keys(scores)
+  return {
+    labels,
+    datasets: [
+      {
+        label: 'Score',
+        data: labels.map((trait, i) => ({
+          x: scores[trait],
+          y: i + 1
+        })),
+        backgroundColor: labels.map((trait) => {
+          if (scores[trait] < 2) return '#ef4444'
+          if (scores[trait] < 3) return '#f59e42'
+          if (scores[trait] < 4) return '#eab308'
+          return '#22c55e'
+        }),
+        pointRadius: 8,
+        pointHoverRadius: 12,
+      }
+    ]
+  }
+}
+
+const getChartOptions = (labels) => ({
+  indexAxis: 'y',
+  responsive: true,
+  maintainAspectRatio: false,
+  scales: {
+    x: {
+      min: 1,
+      max: 5,
+      grid: { color: '#e5e7eb' },
+      ticks: { color: '#000' }
+    },
+    y: {
+      type: 'category',
+      labels,
+      grid: { color: '#e5e7eb' },
+      ticks: { color: '#000' }
+    }
+  },
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: '#000',
+      padding: 8,
+      cornerRadius: 8,
+      titleColor: '#fff',
+      titleFont: { family: 'inherit' },
+      callbacks: {
+        title: (ctx) => `${labels[ctx[0].dataIndex]}: ${ctx[0].parsed.x.toFixed(2)}`,
+        label: () => null
+      }
+    }
+  }
+})
+
+export { TestQuestions, riasecRatingScale, bigFiveRatingScale, traitInfo, getChartData, getChartOptions };

@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DashboardHeader } from '@/Features/Dashboard'
 import { Button } from '@/Components/ui/button'
 import { ArrowLeft } from 'lucide-react'
 import { footerImg } from '@/Assets'
+import { TestResult } from '..'
 
 const TestResultPage = () => {
   const navigate = useNavigate()
@@ -28,10 +29,10 @@ const TestResultPage = () => {
           <div className="arimo flex flex-wrap items-center justify-between">
             <div>
               <h1 className="arimo-600 text-3xl text-black">
-                Heading
+                Your Psychometric Test Results
               </h1>
-              <p className="text-red-500">
-                Sub-heading
+              <p className="text-emerald-500">
+                View your strengths and top career matches.
               </p>
             </div>
             <Button
@@ -44,7 +45,7 @@ const TestResultPage = () => {
             </Button>
           </div>
           <section className="rounded-3xl">
-            Something Coming Soon...
+            <TestResult />
           </section>
         </main>
       </div>
