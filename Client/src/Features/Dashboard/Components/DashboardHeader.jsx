@@ -10,7 +10,7 @@ const navigationItems = [
   { name: 'Test Results', key: 'test-results' },
 ];
 
-const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage, onTestResultPage }) => {
+const DashboardHeader = ({ activeTab, setActiveTab, onTestPage, onTestResultPage }) => {
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -90,4 +90,4 @@ const UserDashboardHeader = ({ activeTab, setActiveTab, onTestPage, onTestResult
   );
 };
 
-export default UserDashboardHeader;
+export default DashboardHeader;

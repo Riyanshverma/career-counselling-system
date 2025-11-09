@@ -4,7 +4,7 @@ import { modelService } from "../Services/index.js";
 const evaluateTest = async (req, res) => {
     try {
         const { responses } = req.body
-        if(!responses) {
+        if (Object.values(responses).some((val) => val === null)) {
             return res.status(400).json({
                 success: false,
                 message: `Missing fields required.`

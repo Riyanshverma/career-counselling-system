@@ -1,7 +1,7 @@
 import React from 'react'
 import { AIChatInput } from '@/Components/ui/ai-chat-input'
 
-const UserHome = () => {
+const Home = () => {
   return (
     <section className="relative flex flex-col w-full items-center justify-start">
       <div className="w-full mx-auto">
@@ -20,6 +20,6 @@ const UserHome = () => {
   )
 }
 
-export default UserHome
+export default Home
 
 

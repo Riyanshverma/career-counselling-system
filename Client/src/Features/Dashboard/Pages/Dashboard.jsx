@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react'
-import { UserDashboardHeader, UserHome, UserTestResults } from '..'
+import { DashboardHeader, Home, TestResults } from '..'
 import { footerImg } from '@/Assets'
 import { useLocation } from 'react-router-dom'
 
-const UserDashboard = () => {
+const Dashboard = () => {
   const location = useLocation()
   const [activeTab, setActiveTab] = useState('home')
 
@@ -17,11 +17,11 @@ const UserDashboard = () => {
   const renderContent = () => {
     switch (activeTab) {
       case 'home':
-        return <UserHome />
+        return <Home />
       case 'test-results':
-        return <UserTestResults />
+        return <TestResults />
       default:
-        return <UserHome />
+        return <Home />
     }
   }
   return (
@@ -40,7 +40,7 @@ const UserDashboard = () => {
       </div>
 
       <div className="relative z-10 min-h-screen flex flex-col">
-        <UserDashboardHeader activeTab={activeTab} setActiveTab={setActiveTab} />
+        <DashboardHeader activeTab={activeTab} setActiveTab={setActiveTab} />
         <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-8 space-y-6">
           {renderContent()}
         </main>
@@ -49,4 +49,4 @@ const UserDashboard = () => {
   )
 }
 
-export default UserDashboard
+export default Dashboard

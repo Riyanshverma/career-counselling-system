@@ -1,6 +1,6 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import { UserDashboardHeader } from '@/Features/Dashboard'
+import { DashboardHeader } from '@/Features/Dashboard'
 import { TestForm } from '..'
 import { Button } from '@/Components/ui/button'
 import { ArrowLeft } from 'lucide-react'
@@ -24,7 +24,7 @@ const TestPage = () => {
         />
       </div>
       <div className="relative z-10 min-h-screen flex flex-col">
-        <UserDashboardHeader onTestPage={true} />
+        <DashboardHeader onTestPage={true} />
         <main className="flex-1 max-w-7xl mx-auto w-full py-6 space-y-6">
           <div className="arimo flex flex-wrap items-center justify-between">
             <div>

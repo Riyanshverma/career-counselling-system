@@ -1,4 +1,4 @@
-import UserAuthPage from "./Pages/UserAuthPage";
-import UserAuthForm from "./Components/UserAuthForm";
+import AuthPage from "./Pages/AuthPage";
+import AuthForm from "./Components/AuthForm";
 
-export { UserAuthPage, UserAuthForm }
+export { AuthPage, AuthForm }
