@@ -26,7 +26,7 @@ const evaluateTest = async (req, res) => {
             }
         });
 
-    } catch (error) {
+    } catch(error) {
         return res.status(500).json({
             success: false,
             message: `An error occurred while evaluating test.`,
@@ -35,4 +35,16 @@ const evaluateTest = async (req, res) => {
     }
 }
 
-export { evaluateTest }
+const jobInterests = async (req, res) => {
+    try {
+        console.log("Hello") 
+    } catch(error) {
+        return res.status(500).json({
+            success: false,
+            message: `An error occurred while finding job interests.`,
+            error: error.message
+        })
+    }
+}
+
+export { evaluateTest, jobInterests }

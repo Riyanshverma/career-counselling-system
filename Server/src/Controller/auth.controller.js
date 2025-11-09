@@ -38,7 +38,7 @@ const signUp = async (req, res) => {
             message: `User created successfully`,
             data: response
         })
-    } catch (error) {
+    } catch(error) {
         return res.status(500).json({
             success: false,
             message: `An error occurred while signing up.`,
@@ -84,7 +84,7 @@ const logIn = async (req, res) => {
             message: `User logged in successfully.`,
             data: response
         })
-    } catch (error) {
+    } catch(error) {
         return res.status(500).json({
             success: false,
             message: `An error occurred while logging in.`,

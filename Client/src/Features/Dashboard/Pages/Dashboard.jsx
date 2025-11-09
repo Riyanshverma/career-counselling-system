@@ -1,29 +1,9 @@
-import React, { useState, useEffect } from 'react'
-import { DashboardHeader, Home, TestResults } from '..'
+import React from 'react'
+import { DashboardHeader, TestResults } from '..'
 import { footerImg } from '@/Assets'
-import { useLocation } from 'react-router-dom'
 
 const Dashboard = () => {
-  const location = useLocation()
-  const [activeTab, setActiveTab] = useState('home')
 
-  useEffect(() => {
-    if (location.state?.tab) {
-      setActiveTab(location.state.tab)
-      window.history.replaceState({}, document.title)
-    }
-  }, [location.state])
-
-  const renderContent = () => {
-    switch (activeTab) {
-      case 'home':
-        return <Home />
-      case 'test-results':
-        return <TestResults />
-      default:
-        return <Home />
-    }
-  }
   return (
     <div className="relative min-h-screen">
       <div className="fixed inset-0 -z-10">
@@ -40,9 +20,9 @@ const Dashboard = () => {
       </div>
 
       <div className="relative z-10 min-h-screen flex flex-col">
-        <DashboardHeader activeTab={activeTab} setActiveTab={setActiveTab} />
+        <DashboardHeader />
         <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-8 space-y-6">
-          {renderContent()}
+          <TestResults />
         </main>
       </div>
     </div>

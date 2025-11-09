@@ -4,6 +4,7 @@ import { Button } from '@/Components/ui/button'
 import { Scatter } from 'react-chartjs-2'
 import { traitInfo, getChartData, getChartOptions } from '..'
 import { Chart as ChartJS, LinearScale, PointElement, Tooltip, Legend, CategoryScale } from 'chart.js'
+import { toast } from 'sonner'
 
 ChartJS.register(LinearScale, PointElement, Tooltip, Legend, CategoryScale)
 
@@ -116,11 +117,26 @@ const TestResult = () => {
               {traitInfo.bigfive[activeBigFiveTrait]?.mid}
             </p>
             <p className='text-red-500'>
-              <span className="ftext-black">Low Score:</span>{' '}
+              <span className="text-black">Low Score:</span>{' '}
               {traitInfo.bigfive[activeBigFiveTrait]?.low}
             </p>
           </div>
         </Card>
+      </div>
+
+      {/* Add a button here */}
+      <div className="flex justify-center">
+        <Button
+          type="submit"
+          className="bg-white border border-white text-black hover:bg-transparent hover:text-white text-lg"
+          size="lg"
+          onClick={() => {
+          // Add your button action here
+          toast.success('Button clicked!')
+        }}
+        >
+          Continue
+        </Button>
       </div>
     </div>
   )

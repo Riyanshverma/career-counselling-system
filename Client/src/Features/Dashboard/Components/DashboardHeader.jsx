@@ -5,12 +5,7 @@ import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuL
 import { toast } from 'sonner';
 import { authService } from '@/Services';
 
-const navigationItems = [
-  { name: 'Home', key: 'home' },
-  { name: 'Test Results', key: 'test-results' },
-];
-
-const DashboardHeader = ({ activeTab, setActiveTab, onTestPage, onTestResultPage }) => {
+const DashboardHeader = ({ onTestPage, onTestResultPage }) => {
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -27,12 +22,10 @@ const DashboardHeader = ({ activeTab, setActiveTab, onTestPage, onTestResultPage
     }
   };
 
-  const handleTabClick = (key, event) => {
+  const handleTabClick = (event) => {
     if (onTestPage || onTestResultPage) {
       event.preventDefault()
-      navigate('/user/dashboard', { state: { tab: key } })
-    } else {
-      setActiveTab(key)
+      navigate('/user/dashboard')
     }
   }
 
@@ -50,19 +43,17 @@ const DashboardHeader = ({ activeTab, setActiveTab, onTestPage, onTestResultPage
         <div className="flex-1 flex justify-center">
           <NavigationMenu className="flex">
             <NavigationMenuList className="arimo gap-4">
-              {navigationItems.map((item) => (
-                <NavigationMenuItem key={item.name}>
+                <NavigationMenuItem>
                   <NavigationMenuLink asChild>
                     <Link
                       to="#"
-                      className={`text-base px-2 py-3 rounded-md ${activeTab === item.key ? "bg-white text-black" : "hover:text-emerald-500"}`}
-                      onClick={(event) => handleTabClick(item.key, event)}
+                      className={`text-base px-2 py-3 rounded-md ${(!onTestPage && !onTestResultPage) ? "bg-white text-black" : "hover:text-emerald-500"}`}
+                      onClick={(event) => handleTabClick(event)}
                     >
-                      {item.name}
+                      Test Results
                     </Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
-              ))}
             </NavigationMenuList>
           </NavigationMenu>
         </div>
