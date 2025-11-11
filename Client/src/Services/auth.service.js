@@ -32,7 +32,7 @@ class AuthService {
     async logIn({email, password}){
         try {
             const response  = await this.apiClient.post(
-            'user/auth/signin',
+            'user/auth/login',
             {email,password},
             {headers: {'Content-Type': 'application/json'}}
         )

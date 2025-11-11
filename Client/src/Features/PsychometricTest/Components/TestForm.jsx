@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { TestQuestions, riasecRatingScale, bigFiveRatingScale } from '..'
 import { Button } from '@/Components/ui/button'
@@ -23,6 +24,7 @@ const TestForm = () => {
         throw new Error(result.message)
       }
       // TODO: Save the data in the store...
+      navigate('/user/test-result')
       toast.success(result.message)
     } catch (error) {
       toast.error(error.message)
