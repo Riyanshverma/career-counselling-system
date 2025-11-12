@@ -1,4 +1,4 @@
-import { riasec_codes, bigfive_codes } from "../Data/index.js";
+import { riasec_codes, bigfive_codes, bigfive_traits } from "../Data/index.js";
 import { modelService, supabaseService } from "../Services/index.js";
 
 const evaluateTest = async (req, res) => {
@@ -13,7 +13,7 @@ const evaluateTest = async (req, res) => {
 
         const riasec_values = riasec_codes.map(code => Number(responses[code]));
         const riasec_prediction = await modelService.predict('riasec', riasec_values)
-        
+
         const bigfive_values = bigfive_codes.map(code => Number(responses[code]));
         const bigfive_prediction = await modelService.predict('bigfive', bigfive_values)
 
@@ -38,25 +38,35 @@ const evaluateTest = async (req, res) => {
 const jobInterests = async (req, res) => {
     try {
         const { riasec, bigfive } = req.body
-        if(!riasec || !bigfive) {
+        if (!riasec || !bigfive) {
             return res.status(400).json({
                 success: false,
                 message: `Missing fields required.`
             })
         }
 
-        const riasec_max = Object.entries(riasec).reduce((max, [key, value]) => value > max.value ? { key, value} : max, { key: null, value: 0})
+        const riasec_max = Object.entries(riasec).reduce((max, [key, value]) => value > max.value ? { key, value } : max, { key: null, value: 0 })
         const result = await supabaseService.jobInterests(`${riasec_max.key.toLowerCase()}_jobs`)
 
-        const best_interests = result.map((interest) => {
-            
+        let best_interests = result.map((interest) => {
+            const weights = { 'E': 1, 'ES': 1, 'A': 1, 'C': 1, 'O': 1 }
+            interest['Critical_Traits'].forEach((trait) => {
+                weights[trait] *= 2
+            })
+            const total_weight = Object.values(weights).reduce((sum, weight) => sum + weight, 0)
+            let fit_score = 0
+            Object.keys(weights).forEach((trait) => fit_score += (1 - Math.abs(bigfive[bigfive_traits[trait]] - interest[`${trait}_ideal`])) * weights[trait]);
+
+            return { Occupation: interest.Occupation, fit_percentage: (fit_score / total_weight) * 100 }
         })
+        best_interests = best_interests.sort((a, b) => b.fit_percentage - a.fit_percentage);
+
         return res.status(200).json({
             success: true,
             message: "Job interests found successfully.",
-            data: result
+            data: best_interests
         })
-        
+
     } catch (error) {
         return res.status(500).json({
             success: false,

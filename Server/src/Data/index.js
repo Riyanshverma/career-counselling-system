@@ -1,3 +1,3 @@
-import { riasec_codes, bigfive_codes } from "./test-codes.data.js";
+import { riasec_codes, bigfive_codes, bigfive_traits } from "./test-codes.data.js";
 
-export { riasec_codes, bigfive_codes }
+export { riasec_codes, bigfive_codes, bigfive_traits }

@@ -93,7 +93,10 @@ class SupabaseService {
             const { data, error } = await supabase.from(table).select('*')
             if (error) {
                 throw error
+            }
 
+            if (data.length === 0) {
+                throw new Error('No job interests found.')
             }
 
             return data
