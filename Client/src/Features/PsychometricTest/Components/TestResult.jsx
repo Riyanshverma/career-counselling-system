@@ -4,8 +4,8 @@ import { Button } from '@/Components/ui/button'
 import { Scatter } from 'react-chartjs-2'
 import { traitInfo, getChartData, getChartOptions } from '..'
 import { Chart as ChartJS, LinearScale, PointElement, Tooltip, Legend, CategoryScale } from 'chart.js'
-import { toast } from 'sonner'
 import { useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
 
 ChartJS.register(LinearScale, PointElement, Tooltip, Legend, CategoryScale)
 
@@ -13,6 +13,7 @@ const TestResult = () => {
   const { riasec, bigfive } = useSelector(state => state.user.testResult)
   const [activeRiasecTrait, setActiveRiasecTrait] = useState('Realistic')
   const [activeBigFiveTrait, setActiveBigFiveTrait] = useState('Extraversion')
+  const navigate = useNavigate()
 
   return (
     <div className="space-y-16">
@@ -112,7 +113,7 @@ const TestResult = () => {
           type="submit"
           className="bg-white border border-white text-black hover:bg-transparent hover:text-white text-lg"
           size="lg"
-          onClick={() => handleContinue}
+          onClick={() => navigate('/user/job-interest')}
         >
           Continue
         </Button>

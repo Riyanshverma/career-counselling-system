@@ -4,6 +4,7 @@ import { LandingPage } from '@/Features/Home'
 import { AuthPage } from '@/Features/Authentication'
 import { Dashboard } from '@/Features/Dashboard'
 import { TestPage, TestResultPage } from '@/Features/PsychometricTest'
+import { JobInterestPage } from '@/Features/JobInterest'
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
               <Route path='dashboard' element={<Dashboard />} />
               <Route path='take-test' element={<TestPage />} />
               <Route path='test-result' element={<TestResultPage />} />
+              <Route path='job-interest' element={<JobInterestPage />} />
             </Routes>
           } />
 

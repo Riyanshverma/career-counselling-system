@@ -32,13 +32,13 @@ const TestResultPage = () => {
                 Your Psychometric Test Results
               </h1>
               <p className="text-emerald-500">
-                View your strengths and top career matches.
+                View your strengths and personality insights.
               </p>
             </div>
             <Button
               variant="outline"
               className="border-black flex items-center gap-2 hover:bg-black hover:text-white text-base"
-              onClick={() => navigate('/user/dashboard')}
+              onClick={() => navigate(-1)}
             >
               <ArrowLeft className="w-4 h-4" />
               Back
