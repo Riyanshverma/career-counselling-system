@@ -39,13 +39,14 @@ const evaluateTest = async (req, res) => {
 
 const jobInterests = async (req, res) => {
     try {
-        const { riasec, bigfive } = req.body
+        let { riasec, bigfive } = req.query
         if (!riasec || !bigfive) {
             return res.status(400).json({
                 success: false,
                 message: `Missing fields required.`
             })
         }
+        [riasec, bigfive] = [JSON.parse(riasec), JSON.parse(bigfive)]
 
         const riasec_max = Object.entries(riasec).reduce((max, [key, value]) => value > max.value ? { key, value } : max, { key: null, value: 0 })
         const result = await supabaseService.jobInterests(`${riasec_max.key.toLowerCase()}_jobs`)
@@ -68,7 +69,6 @@ const jobInterests = async (req, res) => {
             message: "Job interests found successfully.",
             data: best_interests
         })
-
     } catch (error) {
         return res.status(500).json({
             success: false,

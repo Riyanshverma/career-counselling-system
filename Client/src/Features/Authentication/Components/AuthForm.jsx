@@ -201,19 +201,6 @@ const AuthForm = ({ mode }) => {
           </>
         )}
       </div>
-      {mode !== 'signup' && (
-        <div className="mt-6 mx-auto max-w-md bg-gray-100 rounded-lg shadow p-3 text-center">
-          <h4 className="text-lg font-semibold text-black mb-2">Demo Credentials</h4>
-          <div className="flex flex-col items-center gap-2 text-gray-700 text-sm">
-            <div>
-              <span className="font-medium">Email:</span> tempuser@gmail.com
-            </div>
-            <div>
-              <span className="font-medium">Password:</span> Aa1111
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
