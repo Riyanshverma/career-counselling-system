@@ -4,7 +4,7 @@ class SupabaseService {
     async checkIdentity(email, table = 'user_profiles') {
         try {
             const { data, error } = await supabase.from(table).select('id, first_name, last_name, email').eq('email', email.toLowerCase().trim()).maybeSingle()
-            if(error){
+            if (error) {
                 throw error
             }
 
@@ -27,7 +27,7 @@ class SupabaseService {
                     }
                 }
             })
-            if(authError){
+            if (authError) {
                 throw authError
             }
 
@@ -38,7 +38,7 @@ class SupabaseService {
                 email: email.toLowerCase().trim(),
                 is_profile_complete: false
             }]).select().single()
-            if(profileError){
+            if (profileError) {
                 await supabase.auth.admin.deleteUser(authData.user.id)
                 throw profileError
             }
@@ -63,7 +63,7 @@ class SupabaseService {
                 email: email.toLowerCase().trim(),
                 password
             })
-            if(authError){
+            if (authError) {
                 throw authError
             }
 
@@ -77,13 +77,31 @@ class SupabaseService {
     async logOut() {
         try {
             const { error } = await supabase.auth.signOut()
-            if(error){
+            if (error) {
                 throw error
             }
 
             return true
         } catch (error) {
             console.error(`Error logging out: ${error}`)
+            throw error
+        }
+    }
+
+    async jobInterests(table) {
+        try {
+            const { data, error } = await supabase.from(table).select('*')
+            if (error) {
+                throw error
+            }
+
+            if (data.length === 0) {
+                throw new Error('No job interests found.')
+            }
+
+            return data
+        } catch (error) {
+            console.error(`Error find job interests: ${error}`)
             throw error
         }
     }

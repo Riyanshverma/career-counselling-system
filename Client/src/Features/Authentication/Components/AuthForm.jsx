@@ -8,11 +8,14 @@ import { Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { authService } from '@/Services';
+import { userAuthenticated } from '@/Redux/user.slice';
+import { useDispatch } from 'react-redux';
 
 const AuthForm = ({ mode }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const navigate = useNavigate()
+  const dispatch = useDispatch()
 
   const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm({
     mode: 'onChange',
@@ -40,7 +43,7 @@ const AuthForm = ({ mode }) => {
       if(!result.success) {
         throw new Error(result.message)
       }
-      // TODO: Store the user info in store...
+      dispatch(userAuthenticated(result.data))
       navigate('/user/dashboard')
       toast.success(result.message)
     } catch (error) {
@@ -198,19 +201,6 @@ const AuthForm = ({ mode }) => {
           </>
         )}
       </div>
-      {mode !== 'signup' && (
-        <div className="mt-6 mx-auto max-w-md bg-gray-100 rounded-lg shadow p-3 text-center">
-          <h4 className="text-lg font-semibold text-black mb-2">Demo Credentials</h4>
-          <div className="flex flex-col items-center gap-2 text-gray-700 text-sm">
-            <div>
-              <span className="font-medium">Email:</span> tempuser@gmail.com
-            </div>
-            <div>
-              <span className="font-medium">Password:</span> Aa1111
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

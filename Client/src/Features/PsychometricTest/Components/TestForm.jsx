@@ -5,9 +5,12 @@ import { Button } from '@/Components/ui/button'
 import { testService } from '@/Services'
 import { toast } from 'sonner'
 import { useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import { userTestResult } from '@/Redux/user.slice'
 
 const TestForm = () => {
   const navigate = useNavigate()
+  const dispatch = useDispatch()
   const riasecQuestions = useMemo(() => [...TestQuestions.RIASEC].sort(() => Math.random() - 0.5), [TestQuestions.RIASEC])
   const bigFiveQuestions = useMemo(() => [...TestQuestions.BIGFIVE].sort(() => Math.random() - 0.5), [TestQuestions.BIGFIVE])
 
@@ -22,7 +25,7 @@ const TestForm = () => {
       if(!result.success) {
         throw new Error(result.message)
       }
-      // TODO: Save the data in the store and then navigate...
+      dispatch(userTestResult(result.data))
       navigate('/user/test-result')
       toast.success(result.message)
     } catch (error) {
