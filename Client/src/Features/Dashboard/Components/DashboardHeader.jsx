@@ -4,9 +4,12 @@ import { Button } from '@/Components/ui/button';
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from '@/Components/ui/navigation-menu';
 import { toast } from 'sonner';
 import { authService } from '@/Services';
+import { useDispatch } from 'react-redux';
+import { userLogOut } from '@/Redux/user.slice';
 
 const DashboardHeader = ({ onTestPage, onTestResultPage }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch()
 
   const handleLogout = async () => {
     try {
@@ -18,6 +21,7 @@ const DashboardHeader = ({ onTestPage, onTestResultPage }) => {
     } catch(error) {
       toast.error(error.message)
     } finally {
+      dispatch(userLogOut())
       navigate('/user/login')
     }
   };

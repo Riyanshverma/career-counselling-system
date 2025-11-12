@@ -8,11 +8,14 @@ import { Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import { authService } from '@/Services';
+import { userAuthenticated } from '@/Redux/user.slice';
+import { useDispatch } from 'react-redux';
 
 const AuthForm = ({ mode }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const navigate = useNavigate()
+  const dispatch = useDispatch()
 
   const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm({
     mode: 'onChange',
@@ -40,7 +43,7 @@ const AuthForm = ({ mode }) => {
       if(!result.success) {
         throw new Error(result.message)
       }
-      // TODO: Store the user info in store...
+      dispatch(userAuthenticated(result.data))
       navigate('/user/dashboard')
       toast.success(result.message)
     } catch (error) {
