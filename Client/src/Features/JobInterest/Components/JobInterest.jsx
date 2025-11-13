@@ -9,9 +9,9 @@ const JobInterest = () => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {job_interest.map((job, index) => (
-        <Card key={index} className="bg-white p-3 rounded-2xl border border-black hover:shadow-lg transition-shadow">
+        <Card key={index} className="bg-black p-3 rounded-2xl border border-black hover:shadow-lg transition-shadow">
           <div>
-            <h3 className="arimo text-lg text-black">
+            <h3 className="arimo text-lg text-white">
               {job.Occupation}
             </h3>
             <div className="flex items-center gap-2">
@@ -24,12 +24,12 @@ const JobInterest = () => {
                   }}
                 />
               </div>
-              <span className="arimo text-base text-black text-right">
+              <span className="arimo text-base text-white text-right">
                 {job.fit_percentage.toFixed(1)}%
               </span>
               <div className="flex justify-center">
-              <Button variant="outline" className="border-black hover:bg-black hover:text-white">
-                View Details
+              <Button variant="outline" className="hover:bg-black hover:text-white">
+                Get Path
               </Button>
             </div>
             </div>

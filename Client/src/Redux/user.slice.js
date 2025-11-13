@@ -18,6 +18,8 @@ const userSlice = createSlice({
         userLogOut: (state) => {
             state.authenticated = false
             state.data = null
+            state.testResult = null
+            state.jobInterest = null
         },
         userTestResult: (state, action) => {
             state.testResult = action.payload

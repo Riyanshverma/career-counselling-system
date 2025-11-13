@@ -47,10 +47,11 @@ const jobInterest = async (req, res) => {
             })
         }
         [riasec, bigfive] = [JSON.parse(riasec), JSON.parse(bigfive)]
-
         const riasec_max = Object.entries(riasec).reduce((max, [key, value]) => value > max.value ? { key, value } : max, { key: null, value: 0 })
-        const result = await supabaseService.jobInterests(`${riasec_max.key.toLowerCase()}_jobs`)
+        bigfive = Object.fromEntries(Object.entries(bigfive).map(([key, value]) => [key, (value - 1) / 4]));
 
+        const result = await supabaseService.jobInterests(`${riasec_max.key.toLowerCase()}_jobs`)
+        
         let best_interests = result.map((interest) => {
             const weights = { 'E': 1, 'ES': 1, 'A': 1, 'C': 1, 'O': 1 }
             interest['Critical_Traits'].forEach((trait) => {
