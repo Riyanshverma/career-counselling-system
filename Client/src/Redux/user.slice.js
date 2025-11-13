@@ -3,7 +3,8 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
     authenticated: false,
     data: null,
-    testResult: null
+    testResult: null,
+    jobInterest: null
 }
 
 const userSlice = createSlice({
@@ -20,10 +21,13 @@ const userSlice = createSlice({
         },
         userTestResult: (state, action) => {
             state.testResult = action.payload
+        },
+        userJobInterest: (state, action) => {
+            state.jobInterest = action.payload
         }
     }
 })
 
-export const { userAuthenticated, userLogOut, userTestResult } = userSlice.actions
+export const { userAuthenticated, userLogOut, userTestResult, userJobInterest } = userSlice.actions
 
 export default userSlice.reducer

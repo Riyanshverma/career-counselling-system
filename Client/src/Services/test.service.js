@@ -29,10 +29,10 @@ class TestService {
         }
     }
 
-    async jobInterests(riasec, bigfive) {
+    async jobInterest(riasec, bigfive) {
         try {
             const response = await this.apiClient.get(
-                '/user/job-interests',
+                '/user/job-interest',
                 { params: { riasec: JSON.stringify(riasec), bigfive: JSON.stringify(bigfive) } }
             )
             return {

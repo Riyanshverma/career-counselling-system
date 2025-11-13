@@ -37,7 +37,7 @@ const evaluateTest = async (req, res) => {
     }
 }
 
-const jobInterests = async (req, res) => {
+const jobInterest = async (req, res) => {
     try {
         let { riasec, bigfive } = req.query
         if (!riasec || !bigfive) {
@@ -78,4 +78,4 @@ const jobInterests = async (req, res) => {
     }
 }
 
-export { evaluateTest, jobInterests }
+export { evaluateTest, jobInterest }

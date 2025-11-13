@@ -4,8 +4,11 @@ import { Button } from '@/Components/ui/button'
 import { Scatter } from 'react-chartjs-2'
 import { traitInfo, getChartData, getChartOptions } from '..'
 import { Chart as ChartJS, LinearScale, PointElement, Tooltip, Legend, CategoryScale } from 'chart.js'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
+import { testService } from '@/Services'
+import { toast } from 'sonner'
+import { userJobInterest } from '@/Redux/user.slice'
 
 ChartJS.register(LinearScale, PointElement, Tooltip, Legend, CategoryScale)
 
@@ -14,6 +17,20 @@ const TestResult = () => {
   const [activeRiasecTrait, setActiveRiasecTrait] = useState('Realistic')
   const [activeBigFiveTrait, setActiveBigFiveTrait] = useState('Extraversion')
   const navigate = useNavigate()
+  const dispatch = useDispatch()
+
+  const handleContinue = async () => {
+    try {
+      const result = await testService.jobInterest(riasec, bigfive)
+      if(!result.success) {
+        throw new Error(result.message)
+      }
+      dispatch(userJobInterest(result.data))
+      navigate('/user/job-interest')
+    } catch (error) {
+      toast.error(error.message)
+    }
+  }
 
   return (
     <div className="space-y-16">
@@ -113,7 +130,7 @@ const TestResult = () => {
           type="submit"
           className="bg-white border border-white text-black hover:bg-transparent hover:text-white text-lg"
           size="lg"
-          onClick={() => navigate('/user/job-interest')}
+          onClick={handleContinue}
         >
           Continue
         </Button>

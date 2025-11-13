@@ -1,5 +1,5 @@
 import { signUp, logIn, logOut } from "./auth.controller.js";
 
-import { evaluateTest, jobInterests } from "./test.controller.js";
+import { evaluateTest, jobInterest } from "./test.controller.js";
 
-export { signUp, evaluateTest, logIn, logOut, jobInterests }
+export { signUp, evaluateTest, logIn, logOut, jobInterest }
