@@ -5,6 +5,7 @@ class AuthService {
         this.apiClient = axios.create({
             baseURL: import.meta.env.VITE_BASE_URL,
             withCredentials: true,
+            headers: { 'Content-Type': 'application/json' }
         });
     }
 
@@ -12,8 +13,7 @@ class AuthService {
         try {
             const response = await this.apiClient.post(
                 '/user/auth/signup',
-                { email, password, first_name, last_name },
-                { headers: { 'Content-Type': 'application/json' } }
+                { email, password, first_name, last_name }
             )
             
             return {
@@ -31,11 +31,10 @@ class AuthService {
 
     async logIn({email, password}){
         try {
-            const response  = await this.apiClient.post(
-            'user/auth/login',
-            {email,password},
-            {headers: {'Content-Type': 'application/json'}}
-        )
+            const response = await this.apiClient.post(
+                '/user/auth/login',
+                { email, password }
+            )
 
         return{
             success: response?.data?.success,

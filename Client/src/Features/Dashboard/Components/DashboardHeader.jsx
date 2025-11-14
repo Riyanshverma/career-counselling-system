@@ -4,9 +4,12 @@ import { Button } from '@/Components/ui/button';
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from '@/Components/ui/navigation-menu';
 import { toast } from 'sonner';
 import { authService } from '@/Services';
+import { useDispatch } from 'react-redux';
+import { userLogOut } from '@/Redux/user.slice';
 
-const DashboardHeader = ({ onTestPage, onTestResultPage }) => {
+const DashboardHeader = ({ onTestPage, onTestResultPage, onJobInterestPage }) => {
   const navigate = useNavigate();
+  const dispatch = useDispatch()
 
   const handleLogout = async () => {
     try {
@@ -18,12 +21,13 @@ const DashboardHeader = ({ onTestPage, onTestResultPage }) => {
     } catch(error) {
       toast.error(error.message)
     } finally {
+      dispatch(userLogOut())
       navigate('/user/login')
     }
   };
 
   const handleTabClick = (event) => {
-    if (onTestPage || onTestResultPage) {
+    if (onTestPage || onTestResultPage || onJobInterestPage) {
       event.preventDefault()
       navigate('/user/dashboard')
     }
@@ -47,7 +51,7 @@ const DashboardHeader = ({ onTestPage, onTestResultPage }) => {
                   <NavigationMenuLink asChild>
                     <Link
                       to="#"
-                      className={`text-base px-2 py-3 rounded-md ${(!onTestPage && !onTestResultPage) ? "bg-white text-black" : "hover:text-emerald-500"}`}
+                      className={`text-base px-2 py-3 rounded-md ${(!onTestPage && !onTestResultPage && !onJobInterestPage) ? "bg-white text-black" : "hover:text-emerald-500"}`}
                       onClick={(event) => handleTabClick(event)}
                     >
                       Test Results

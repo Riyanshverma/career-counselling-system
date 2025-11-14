@@ -4,31 +4,31 @@ import { Button } from '@/Components/ui/button'
 import { Scatter } from 'react-chartjs-2'
 import { traitInfo, getChartData, getChartOptions } from '..'
 import { Chart as ChartJS, LinearScale, PointElement, Tooltip, Legend, CategoryScale } from 'chart.js'
+import { useSelector, useDispatch } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
+import { testService } from '@/Services'
 import { toast } from 'sonner'
+import { userJobInterest } from '@/Redux/user.slice'
 
 ChartJS.register(LinearScale, PointElement, Tooltip, Legend, CategoryScale)
 
-
 const TestResult = () => {
-  // TODO: Fetch the data from the store...
+  const { riasec, bigfive } = useSelector(state => state.user.testResult)
   const [activeRiasecTrait, setActiveRiasecTrait] = useState('Realistic')
   const [activeBigFiveTrait, setActiveBigFiveTrait] = useState('Extraversion')
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
 
-  const { riasec, bigfive } = {
-    riasec: {
-      Artistic: 4.49,
-      Conventional: 2.26,
-      Enterprising: 1.11,
-      Investigative: 2.86,
-      Realistic: 3.1,
-      Social: 4.9
-    },
-    bigfive: {
-      Agreeableness: 3.86,
-      Conscientiousness: 4.79,
-      Emotional_Stability: 2.71,
-      Extraversion: 1.5,
-      Openness: 4.4
+  const handleContinue = async () => {
+    try {
+      const result = await testService.jobInterest(riasec, bigfive)
+      if(!result.success) {
+        throw new Error(result.message)
+      }
+      dispatch(userJobInterest(result.data))
+      navigate('/user/job-interest')
+    } catch (error) {
+      toast.error(error.message)
     }
   }
 
@@ -130,10 +130,7 @@ const TestResult = () => {
           type="submit"
           className="bg-white border border-white text-black hover:bg-transparent hover:text-white text-lg"
           size="lg"
-          onClick={() => {
-          // Add your button action here
-          toast.success('Button clicked!')
-        }}
+          onClick={handleContinue}
         >
           Continue
         </Button>
