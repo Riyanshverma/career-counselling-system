@@ -1,4 +1,4 @@
-import { riasec_codes, bigfive_codes, bigfive_traits } from "../Data/index.js";
+import { riasec_codes, bigfive_codes, bigfive_traits, interests_roadmap } from "../Data/index.js";
 import { modelService, supabaseService } from "../Services/index.js";
 
 const evaluateTest = async (req, res) => {
@@ -47,11 +47,11 @@ const jobInterest = async (req, res) => {
             })
         }
         [riasec, bigfive] = [JSON.parse(riasec), JSON.parse(bigfive)]
-        const riasec_max = Object.entries(riasec).reduce((max, [key, value]) => value > max.value ? { key, value } : max, { key: null, value: 0 })
+        const { key: riasec_max } = Object.entries(riasec).reduce((max, [key, value]) => value > max.value ? { key, value } : max, { key: null, value: 0 })
         bigfive = Object.fromEntries(Object.entries(bigfive).map(([key, value]) => [key, (value - 1) / 4]));
 
-        const result = await supabaseService.jobInterests(`${riasec_max.key.toLowerCase()}_jobs`)
-        
+        const result = await supabaseService.jobInterests(`${riasec_max.toLowerCase()}_jobs`)
+
         let best_interests = result.map((interest) => {
             const weights = { 'E': 1, 'ES': 1, 'A': 1, 'C': 1, 'O': 1 }
             interest['Critical_Traits'].forEach((trait) => {
@@ -79,4 +79,43 @@ const jobInterest = async (req, res) => {
     }
 }
 
-export { evaluateTest, jobInterest }
+const interestRoadMap = async (req, res) => {
+    try {
+        const { interest } = req.query
+        if (!interest) {
+            return res.status(400).json({
+                success: false,
+                message: `Missing fields required.`
+            })
+        }
+
+        let found_category = null;
+        for (const categories of Object.values(interests_roadmap)) {
+            const category = categories.find((cat) => cat.job_interests.includes(interest));
+            if (category) {
+                found_category = category;
+                break;
+            }
+        }
+        if (!found_category) {
+            return res.status(404).json({
+                success: false,
+                message: `No roadmap found for this interest.`
+            })
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Interest roadmap found successfully.",
+            data: found_category
+        })
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: `An error occurred while finding interest roadmap.`,
+            error: error.message
+        })
+    }
+}
+
+export { evaluateTest, jobInterest, interestRoadMap }
