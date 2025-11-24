@@ -66,7 +66,6 @@ const logIn = async (req, res) => {
         }
 
         await supabaseService.logIn(email, password)
-
         const payload = {
             user_id: response.id,
             email: response.email

@@ -38,7 +38,7 @@ const JobInterest = () => {
               <div className="flex items-center gap-2">
                 <Progress
                   value={job.fit_percentage}
-                  className="flex-1 h-2 [&>div]:bg-green-500"
+                  className="flex-1 h-[6px] [&>div]:bg-blue-500"
                 />
                 <span className="arimo text-base text-white text-right">
                   {job.fit_percentage.toFixed(1)}%
