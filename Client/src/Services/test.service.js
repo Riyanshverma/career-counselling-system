@@ -9,11 +9,11 @@ class TestService {
         });
     }
 
-    async submitTestResponse(data) {
+    async submitTestResponse(id, data) {
         try {
             const response = await this.apiClient.post(
                 '/user/evaluate-test',
-                data,
+                { id, data }
             )
 
             return {

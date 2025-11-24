@@ -3,4 +3,6 @@ import DashboardHeader from "./Components/DashboardHeader";
 import Home from "./Components/Home";
 import TestResults from "./Components/TestResults";
 
-export { Dashboard, DashboardHeader, Home, TestResults }
+import { getScoreColor } from "./Utils/dashboard.utils"
+
+export { Dashboard, DashboardHeader, Home, TestResults, getScoreColor }
