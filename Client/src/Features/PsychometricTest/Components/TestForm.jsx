@@ -5,7 +5,6 @@ import { TestQuestions, riasecRatingScale, bigFiveRatingScale } from '..'
 import { Button } from '@/Components/ui/button'
 import { testService } from '@/Services'
 import { toast } from 'sonner'
-import { useNavigate } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
 import { userTestResult } from '@/Redux/user.slice'
 
