@@ -1,9 +1,9 @@
 import { supabase } from '../index.js'
 
 class SupabaseService {
-    async checkIdentity(email, table = 'user_profiles') {
+    async checkIdentity(email, table = 'users') {
         try {
-            const { data, error } = await supabase.from(table).select('id, first_name, last_name, email').eq('email', email.toLowerCase().trim()).maybeSingle()
+            const { data, error } = await supabase.from(table).select('id, first_name, last_name, email, test_results').eq('email', email.toLowerCase().trim()).maybeSingle()
             if (error) {
                 throw error
             }
@@ -31,7 +31,7 @@ class SupabaseService {
                 throw authError
             }
 
-            const { data: profileData, error: profileError } = await supabase.from('user_profiles').insert([{
+            const { data: profileData, error: profileError } = await supabase.from('users').insert([{
                 id: authData.user.id,
                 first_name,
                 last_name,
@@ -42,13 +42,14 @@ class SupabaseService {
                 await supabase.auth.admin.deleteUser(authData.user.id)
                 throw profileError
             }
-
+            
             return {
                 user: {
                     id: profileData.id,
                     first_name: profileData.first_name,
                     last_name: profileData.last_name,
-                    email: profileData.email
+                    email: profileData.email,
+                    test_results: profileData.test_results
                 }
             }
         } catch (error) {
@@ -102,7 +103,28 @@ class SupabaseService {
 
             return data
         } catch (error) {
-            console.error(`Error find job interests: ${error}`)
+            console.error(`Error finding job interests: ${error}`)
+            throw error
+        }
+    }
+
+    async testResult(id, test_result) {
+        try {
+            const { data: user, error: fetchError } = await supabase.from('users').select('test_results').eq('id', id).single()
+            if (fetchError) {
+                throw fetchError
+            }
+
+            const currentResults = user.test_results
+            currentResults.push(test_result)
+            const { error: updateError } = await supabase.from('users').update({ test_results: currentResults }).eq('id', id)
+            if(updateError) {
+                throw updateError
+            }
+            
+            return true
+        } catch (error) {
+            console.error(`Error inserting test result: ${error}`)
             throw error
         }
     }

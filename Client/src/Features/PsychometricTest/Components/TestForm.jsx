@@ -5,14 +5,16 @@ import { TestQuestions, riasecRatingScale, bigFiveRatingScale } from '..'
 import { Button } from '@/Components/ui/button'
 import { testService } from '@/Services'
 import { toast } from 'sonner'
-import { useDispatch } from 'react-redux'
-import { userTestResult } from '@/Redux/user.slice'
+import { useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { userTestResult, userAddTestResult } from '@/Redux/user.slice'
 
 const TestForm = () => {
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const riasecQuestions = useMemo(() => [...TestQuestions.RIASEC].sort(() => Math.random() - 0.5), [TestQuestions.RIASEC])
   const bigFiveQuestions = useMemo(() => [...TestQuestions.BIGFIVE].sort(() => Math.random() - 0.5), [TestQuestions.BIGFIVE])
+  const { id } = useSelector(state => state.user.data)
 
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     mode: 'onSubmit',
@@ -21,12 +23,12 @@ const TestForm = () => {
 
   const onSubmit = async (data) => {
     try {
-      console.log("This is the data: ", data)
-      const result = await testService.submitTestResponse(data)
+      const result = await testService.submitTestResponse(id, data)
       if(!result.success) {
         throw new Error(result.message)
       }
       dispatch(userTestResult(result.data))
+      dispatch(userAddTestResult(result.data))
       navigate('/user/test-result')
       toast.success(result.message)
     } catch (error) {

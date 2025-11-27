@@ -26,10 +26,13 @@ const userSlice = createSlice({
         },
         userJobInterest: (state, action) => {
             state.jobInterest = action.payload
+        },
+        userAddTestResult: (state, action) => {
+            state.data.test_results.push(action.payload)
         }
     }
 })
 
-export const { userAuthenticated, userLogOut, userTestResult, userJobInterest } = userSlice.actions
+export const { userAuthenticated, userLogOut, userTestResult, userJobInterest, userAddTestResult } = userSlice.actions
 
 export default userSlice.reducer
