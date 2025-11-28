@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import { useSelector } from 'react-redux'
 import { Card } from '@/Components/ui/card'
 import { Button } from '@/Components/ui/button'
@@ -13,15 +13,25 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/Components/ui/pagination'
+import { useNavigate } from 'react-router-dom'
 
 const JobInterest = () => {
   const job_interest = useSelector(state => state.user.jobInterest)
+  const navigate = useNavigate()
   const [currentPage, setCurrentPage] = useState(1)
-  const itemsPerPage = 16
-  const totalPages = Math.ceil(job_interest.length / itemsPerPage)
-  const startIndex = (currentPage - 1) * itemsPerPage
-  const endIndex = startIndex + itemsPerPage
-  const currentItems = job_interest.slice(startIndex, endIndex)
+
+  const { currentItems, totalPages, pageNumbers } = useMemo(() => {
+    const total = Math.ceil(job_interest.length / 10)
+    const start = (currentPage - 1) * 10
+    const items = job_interest.slice(start, start + 10)
+
+    const pages = Array.from({ length: Math.min(5, total) }, (_, i) => {
+      const offset = Math.max(0, Math.min(currentPage - 3, total - 5))
+      return i + 1 + offset
+    }).filter((p) => p <= total)
+
+    return { currentItems: items, totalPages: total, pageNumbers: pages }
+  }, [job_interest, currentPage])
 
   const handleGetRoadMap = async (interest) => {
     try {
@@ -29,33 +39,11 @@ const JobInterest = () => {
       if(!result.success) {
         throw new Error(result.message)
       }
+      navigate('/user/road-map', { state: result.data })
       toast.success(result.message)
     } catch (error) {
       toast.error(error.message)
     }
-  }
-
-  const handlePageChange = (page) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page)
-    }
-  }
-
-  // Generate page numbers to display
-  const getPageNumbers = () => {
-    const pages = []
-    const maxVisiblePages = 5
-    
-    let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2))
-    let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1)
-    
-    if (endPage - startPage + 1 < maxVisiblePages) {
-      startPage = Math.max(1, endPage - maxVisiblePages + 1)
-    }
-    for (let i = startPage; i <= endPage; i++) {
-      pages.push(i)
-    }
-    return pages
   }
 
   return (
@@ -63,24 +51,13 @@ const JobInterest = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {currentItems.map((job, index) => (
           <Card key={index} className="bg-black p-3 rounded-2xl border border-black hover:shadow-lg transition-shadow">
-            <div>
-              <h3 className="arimo text-lg text-white">
-                {job.Occupation}
-              </h3>
-              <div className="flex items-center gap-2">
-                <Progress
-                  value={job.fit_percentage}
-                  className="flex-1 h-[6px] [&>div]:bg-blue-500"
-                />
-                <span className="arimo text-base text-white text-right">
-                  {job.fit_percentage.toFixed(1)}%
-                </span>
-                <div className="flex justify-center">
-                  <Button variant="outline" className="hover:bg-black hover:text-white" onClick={() => handleGetRoadMap(job.Occupation)}>
-                    Get Road Map
-                  </Button>
-                </div>
-              </div>
+            <h3 className="arimo text-lg text-white">{job.Occupation}</h3>
+            <div className="flex items-center gap-2">
+              <Progress value={job.fit_percentage} className="flex-1 h-[6px] [&>div]:bg-blue-500" />
+              <span className="arimo text-base text-white">{job.fit_percentage.toFixed(1)}%</span>
+              <Button variant="outline" className="hover:bg-black hover:text-white" onClick={() => handleGetRoadMap(job.Occupation)}>
+                Get Road Map
+              </Button>
             </div>
           </Card>
         ))}
@@ -91,15 +68,14 @@ const JobInterest = () => {
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious 
-                onClick={() => handlePageChange(currentPage - 1)}
+                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                 className={currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
               />
             </PaginationItem>
-            
-            {getPageNumbers().map((page) => (
+            {pageNumbers.map(page => (
               <PaginationItem key={page}>
                 <PaginationLink
-                  onClick={() => handlePageChange(page)}
+                  onClick={() => setCurrentPage(page)}
                   isActive={currentPage === page}
                   className={`cursor-pointer ${currentPage === page && 'text-black'}`}
                 >
@@ -107,10 +83,9 @@ const JobInterest = () => {
                 </PaginationLink>
               </PaginationItem>
             ))}
-            
             <PaginationItem>
               <PaginationNext 
-                onClick={() => handlePageChange(currentPage + 1)}
+                onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
                 className={currentPage === totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
               />
             </PaginationItem>
