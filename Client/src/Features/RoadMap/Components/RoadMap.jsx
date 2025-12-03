@@ -120,6 +120,7 @@ const RoadMap = ({ data }) => {
           shouldCollapseNeighborNodes={true}
           enableLegacyTransitions={true}
           dimensions={{ width: 1200, height: 700 }}
+          initialDepth={1}
         />
       </div>
     </div>

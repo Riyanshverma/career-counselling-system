@@ -50,7 +50,6 @@ const jobInterest = async (req, res) => {
         bigfive = Object.fromEntries(Object.entries(bigfive).map(([key, value]) => [key, (value - 1) / 4]));
 
         const result = await supabaseService.jobInterests(`${riasec_max.toLowerCase()}_interest`)
-
         const best_interests = await bestInterests(result, bigfive)
 
         return res.status(200).json({

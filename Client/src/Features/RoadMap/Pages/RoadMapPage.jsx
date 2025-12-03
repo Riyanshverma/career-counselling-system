@@ -18,7 +18,7 @@ const RoadMapPage = () => {
               <h1 className="arimo-600 text-3xl text-black">
                 Roadmap
               </h1>
-              <p className="text-cyan-500">
+              <p className="text-orange-500">
                 Follow these steps, skills, and milestones to progress toward a successful career.
               </p>
             </div>

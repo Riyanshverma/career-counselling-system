@@ -5,6 +5,7 @@ import { DashboardHeader } from '@/Features/Dashboard'
 import { Button } from '@/Components/ui/button'
 import { ArrowLeft } from 'lucide-react'
 import { footerImg } from '@/Assets'
+import { AIChatInput } from '@/Components/ui/ai-chat-input'
 
 const JobInterestPage = () => {
   const navigate = useNavigate()
@@ -46,6 +47,9 @@ const JobInterestPage = () => {
           </div>
           <section className="rounded-3xl">
             <JobInterest />
+          </section>
+          <section>
+            <AIChatInput />
           </section>
         </main>
       </div>
