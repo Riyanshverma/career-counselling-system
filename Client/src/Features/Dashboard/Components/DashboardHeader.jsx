@@ -7,7 +7,7 @@ import { authService } from '@/Services';
 import { useDispatch } from 'react-redux';
 import { userLogOut } from '@/Redux/user.slice';
 
-const DashboardHeader = ({ onTestPage, onTestResultPage, onJobInterestPage }) => {
+const DashboardHeader = ({ onTestPage, onTestResultPage, onJobInterestPage, onRoadMapPage }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch()
 
@@ -27,7 +27,7 @@ const DashboardHeader = ({ onTestPage, onTestResultPage, onJobInterestPage }) =>
   };
 
   const handleTabClick = (event) => {
-    if (onTestPage || onTestResultPage || onJobInterestPage) {
+    if (onTestPage || onTestResultPage || onJobInterestPage || onRoadMapPage) {
       event.preventDefault()
       navigate('/user/dashboard')
     }
@@ -51,7 +51,7 @@ const DashboardHeader = ({ onTestPage, onTestResultPage, onJobInterestPage }) =>
                   <NavigationMenuLink asChild>
                     <Link
                       to="#"
-                      className={`text-base px-2 py-3 rounded-md ${(!onTestPage && !onTestResultPage && !onJobInterestPage) ? "bg-white text-black" : "hover:text-emerald-500"}`}
+                      className={`text-base px-2 py-3 rounded-md ${(!onTestPage && !onTestResultPage && !onJobInterestPage && !onRoadMapPage) ? "bg-white text-black" : "hover:text-emerald-500"}`}
                       onClick={(event) => handleTabClick(event)}
                     >
                       Test Results

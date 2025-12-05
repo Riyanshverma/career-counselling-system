@@ -5,6 +5,7 @@ import { AuthPage } from '@/Features/Authentication'
 import { Dashboard } from '@/Features/Dashboard'
 import { TestPage, TestResultPage } from '@/Features/PsychometricTest'
 import { JobInterestPage } from '@/Features/JobInterest'
+import { RoadMapPage } from '@/Features/RoadMap'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
               <Route path='take-test' element={<TestPage />} />
               <Route path='test-result' element={<TestResultPage />} />
               <Route path='job-interest' element={<JobInterestPage />} />
+              <Route path='road-map' element={<RoadMapPage />} />
             </Routes>
           } />
 
