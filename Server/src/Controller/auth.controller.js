@@ -22,8 +22,8 @@ const signUp = async (req, res) => {
         const response = await supabaseService.signUp(email, password, first_name, last_name)
 
         const payload = {
-            user_id: response.user.id,
-            email: response.user.email
+            user_id: response.id,
+            email: response.email
         }
         const token = generateToken(payload)
         res.cookie('token', token, {
