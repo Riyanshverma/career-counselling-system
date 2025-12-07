@@ -19,8 +19,4 @@ import { authRoutes, testRoutes } from './Routes/index.js'
 app.use('/user', authRoutes)
 app.use('/user', testRoutes)
 
-app.get("/", (req, res) => {
-    res.status(200).json("Backend running...")
-})
-
 export { app }

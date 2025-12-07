@@ -42,15 +42,13 @@ class SupabaseService {
                 await supabase.auth.admin.deleteUser(authData.user.id)
                 throw profileError
             }
-            
+
             return {
-                user: {
-                    id: profileData.id,
-                    first_name: profileData.first_name,
-                    last_name: profileData.last_name,
-                    email: profileData.email,
-                    test_results: profileData.test_results
-                }
+                id: profileData.id,
+                first_name: profileData.first_name,
+                last_name: profileData.last_name,
+                email: profileData.email,
+                test_results: profileData.test_results
             }
         } catch (error) {
             console.error(`Error creating user: ${error}`)
@@ -117,10 +115,10 @@ class SupabaseService {
             const currentResults = user.test_results
             currentResults.push(test_result)
             const { error: updateError } = await supabase.from('users').update({ test_results: currentResults }).eq('id', id)
-            if(updateError) {
+            if (updateError) {
                 throw updateError
             }
-            
+
             return true
         } catch (error) {
             console.error(`Error inserting test result: ${error}`)

@@ -30,7 +30,7 @@ const SolutionSection = () => {
 					<FeatureSteps
 						features={solutionSteps}
 						className="p-0 text-black rounded-3xl"
-						imageHeight="h-[240px]"
+						imageHeight="h-[300px]"
 					/>
 				</div>
 			</div>

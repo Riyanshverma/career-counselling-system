@@ -82,9 +82,8 @@ const FeatureSteps = ({
                         <img
                           src={feature.image}
                           alt={feature.step}
-                          className="w-full h-full object-cover transition-transform transform"
-                          width={1000}
-                          height={500}
+                          className="w-full h-full object-contain transition-transform transform"
+                          style={{ maxWidth: "100%", maxHeight: "100%" }}
                         />
                       ) : null}
                     </motion.div>

@@ -1,4 +1,5 @@
 import { Brain, Database, Map, Bot, TrendingUp } from "lucide-react";
+import { assessmentImg, roadMapImg, careerMappingImg } from "@/Assets";
 
 const problemSteps = [
   {
@@ -32,19 +33,19 @@ const solutionSteps = [
     step: "01",
     title: "Instant Clarity with Assessment",
     content: "Take a quick psychometric test and get career matches that fit your interests.",
-    image: "",
+    image: assessmentImg
   },
   {
     step: "02",
     title: "Compare and Personalize Your Path",
     content: "See multiple career options, compare roadmaps, and customize yours to fit.",
-    image: "",
+    image: roadMapImg,
   },
   {
     step: "03",
     title: "Refine with AI Guidance",
     content: "Chat with our career assistant to ask questions and get a clear, actionable roadmap.",
-    image: "",
+    image: careerMappingImg,
   },
 ];
 
