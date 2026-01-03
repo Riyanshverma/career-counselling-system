@@ -1543,7 +1543,6 @@
     }
   ]
 }
-
 // Enterprising (E)
 === Sales & Business Development ===
 {
@@ -2441,7 +2440,6 @@
     }
   ]
 }
-
 // Conventional (C)
 === Office Administration & Clerical Support ===
 {
@@ -3339,7 +3337,6 @@
     }
   ]
 }
-
 // Artistic (A)
 === Visual Arts & Fine Arts ===
 {
@@ -4453,7 +4450,6 @@
     }
   ]
 }
-
 // Investigative (I)
 === Medical & Healthcare Professionals ===
 {
@@ -5577,8 +5573,6 @@
     }
   ]
 }
-
-
 // Social (S)
 === K-12 Education & Teaching ===
 {
