@@ -33,7 +33,7 @@ function App() {
         </Routes>
         <Toaster
           position="bottom-right"
-          theme="light"
+          theme="dark"
           richColors={true}
         />
     </Router>

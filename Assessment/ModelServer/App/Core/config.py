@@ -18,7 +18,7 @@ def _get_float(name: str, default: float) -> float:
 class Settings:
     OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY")
     OPENROUTER_BASE_URL: str = os.getenv("OPENROUTER_BASE_URL")
-
+    CORS_ORIGIN: str = os.getenv("CORS_ORIGIN")
     KNOWLEDGE_BASE_PATH: str = os.getenv("KNOWLEDGE_BASE_PATH")
     CHROMA_PERSIST_DIR: str = os.getenv("CHROMA_PERSIST_DIR")
 
