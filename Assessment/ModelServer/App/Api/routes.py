@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from typing import Any, Dict, List, Optional
+import json
 
 from App.Services.query_normalizer import normalize_query
 from App.Services.vectorstore import get_retriever
@@ -14,7 +15,7 @@ class QueryRequest(BaseModel):
     debug: bool = False
 
 class QueryResponse(BaseModel):
-    answer: str
+    answer: Any
     sources: List[str] = []
     normalized_query: Optional[Dict[str, Any]] = None
     retrieval_query: Optional[str] = None
@@ -40,6 +41,7 @@ def query_endpoint(payload: QueryRequest):
 
     context = build_context_from_docs(docs)
     answer = select_best_category(normalized_query=nq, context=context)
+    answer = json.loads(answer)
 
     resp = QueryResponse(
         answer=answer,
