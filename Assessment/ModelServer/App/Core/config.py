@@ -21,14 +21,11 @@ class Settings:
     CORS_ORIGIN: str = os.getenv("CORS_ORIGIN")
     KNOWLEDGE_BASE_PATH: str = os.getenv("KNOWLEDGE_BASE_PATH")
     CHROMA_PERSIST_DIR: str = os.getenv("CHROMA_PERSIST_DIR")
-
     EMBEDDINGS_MODEL: str = os.getenv("EMBEDDINGS_MODEL")
-
     RETRIEVER_SEARCH_TYPE: str = os.getenv("RETRIEVER_SEARCH_TYPE")
     RETRIEVER_K: int = _get_int("RETRIEVER_K", 8)
     RETRIEVER_FETCH_K: int = _get_int("RETRIEVER_FETCH_K", 30)
     RETRIEVER_LAMBDA_MULT: float = _get_float("RETRIEVER_LAMBDA_MULT", 0.5)
-
     NORMALIZER_MODEL: str = os.getenv("NORMALIZER_MODEL")
     SELECTOR_MODEL: str = os.getenv("SELECTOR_MODEL")
 
