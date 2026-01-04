@@ -1,6 +1,5 @@
-import os
 import uvicorn
+from App.Core.config import settings
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT"))
-    uvicorn.run("App.main:app", host="0.0.0.0", port=port)
+    uvicorn.run("App.main:app", host="0.0.0.0", port=settings.PORT)
