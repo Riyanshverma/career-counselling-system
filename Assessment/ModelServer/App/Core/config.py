@@ -28,5 +28,6 @@ class Settings:
     RETRIEVER_LAMBDA_MULT: float = _get_float("RETRIEVER_LAMBDA_MULT", 0.5)
     NORMALIZER_MODEL: str = os.getenv("NORMALIZER_MODEL")
     SELECTOR_MODEL: str = os.getenv("SELECTOR_MODEL")
+    PORT: int = _get_int("PORT", 8001)
 
 settings = Settings()
